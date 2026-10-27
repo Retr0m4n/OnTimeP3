@@ -2,11 +2,7 @@ package com.ontime_backend.Models;
 
 import jakarta.persistence.*;
 
-import java.util.List;
-
-
 @Entity
-@Table(name = "employee")
 public class Employee {
 
     @Id
@@ -18,17 +14,46 @@ public class Employee {
     private String password;
     private String department;
 
-    public Employee(String username, String email, String password, String department) {
-        this.username = username;
-        this.email = email;
-        this.password = password;
-        this.department = department;
+    public Employee() {
     }
 
-    @OneToMany(mappedBy = "employee")
-    private List<TimeRegistration> activeReg;
+    public long getEmployeeID() {
+        return employeeID;
+    }
 
-    public Employee() {
+    public void setEmployeeID(long employeeID) {
+        this.employeeID = employeeID;
+    }
 
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
     }
 }

@@ -1,29 +1,24 @@
 package com.ontime_backend.Controllers;
 
 import com.ontime_backend.Models.Employee;
-import com.ontime_backend.Repositories.EmployeeRepository;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import com.ontime_backend.Services.EmployeeService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class EmployeeController {
 
-    private final EmployeeRepository employeeRepository;
+    private final EmployeeService service;
 
-    public EmployeeController(EmployeeRepository employeeRepository) {
-        this.employeeRepository = employeeRepository;
+    public EmployeeController(EmployeeService service) {
+        this.service = service;
     }
 
-    @PostMapping("/api/employees")
-    public ResponseEntity<Employee> createEmployee(@RequestBody Employee employee) {
-
-        Employee savedEmployee = employeeRepository.save(employee);
-
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(savedEmployee);
+    @PostMapping("/register")
+    public Employee register(@RequestBody Employee employee) {
+        return service.register(employee);
     }
+
+
 }
