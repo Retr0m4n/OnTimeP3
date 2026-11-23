@@ -1,3 +1,5 @@
+@import '@fontsource-variable/jura';
+
 .App{
   height: 100%;
 }
@@ -6,4 +8,13 @@ body{
   margin: 0px;
   padding: 0;
   background-color: #d9d9d9;
+
+  /* npm install @fontsource-variable/jura */
+  font-family: 'Jura Variable', sans-serif;
+}
+
+.PageContent {
+  margin-left: 240px;
+  padding-top: 100px;
+  box-sizing: border-box;
 }
