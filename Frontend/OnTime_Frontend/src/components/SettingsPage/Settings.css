@@ -1,7 +1,8 @@
 .settings-page {
-  margin-left: 260px; /* Giver plads til sidemenuen (NavBar) */
-  padding: 90px 24px 24px 24px; /* Giver plads til toppen (TopTitle) */
-  max-width: 600px;
+  margin-left: 260px; 
+  padding: 135px 32px 32px 32px; 
+  max-width: 640px;
+  font-family: inherit;
 }
 
 .settings-form {
@@ -12,59 +13,132 @@
 
 .settings-card {
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 20px;
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 .settings-card h2 {
-  margin: 0 0 4px 0;
-  font-size: 1.1rem;
-  color: #1e293b;
+  margin: 0;
+  font-size: 1.15rem;
+  color: #ff6200; 
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 8px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.setting-row strong {
+  color: #1f1f1f;
+}
+
+.setting-desc {
+  margin: 4px 0 0 0;
+  font-size: 0.9rem;
+  color: #555555;
 }
 
 .settings-card label {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-weight: 500;
-  color: #334155;
+  font-weight: bold;
+  color: #1f1f1f;
 }
 
-.settings-card input[type="text"],
-.settings-card input[type="email"] {
+.settings-card select {
   padding: 8px 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border: 1px solid #c4c4c4;
+  border-radius: 4px;
   font-size: 1rem;
+  font-family: inherit;
+  background-color: #fafafa;
+  color: #1f1f1f;
+  cursor: pointer;
 }
 
-.settings-card .checkbox-row {
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
+.settings-card select:focus {
+  outline: none;
+  border-color: #ff6200;
+}
+
+.theme-toggle-btn {
+  padding: 8px 14px;
+  background-color: #fafafa;
+  color: #1f1f1f;
+  border: 1px solid #c4c4c4;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.theme-toggle-btn:hover {
+  border-color: #ff6200;
+  background-color: #fff5ee;
 }
 
 .save-btn {
   align-self: flex-start;
-  padding: 10px 18px;
-  background-color: #2563eb;
-  color: white;
+  padding: 10px 20px;
+  background-color: #ff6200; 
+  color: #ffffff;
   border: none;
-  border-radius: 6px;
+  border-radius: 4px;
   font-size: 1rem;
+  font-family: inherit;
+  font-weight: bold;
   cursor: pointer;
+  transition: background-color 0.15s;
 }
 
 .save-btn:hover {
-  background-color: #1d4ed8;
+  background-color: #e05600;
 }
 
 .saved-text {
-  color: #16a34a;
-  font-weight: 500;
+  color: #15803d;
+  font-weight: bold;
   margin: 0;
+}
+
+
+[data-theme="dark"] .settings-card {
+  background-color: #242424;
+  border-color: #3a3a3a;
+}
+
+[data-theme="dark"] .settings-card h2 {
+  border-bottom-color: #3a3a3a;
+}
+
+[data-theme="dark"] .settings-card label,
+[data-theme="dark"] .setting-row strong {
+  color: #f3f3f3;
+}
+
+[data-theme="dark"] .setting-desc {
+  color: #b0b0b0;
+}
+
+[data-theme="dark"] .settings-card select,
+[data-theme="dark"] .theme-toggle-btn {
+  background-color: #181818;
+  color: #f3f3f3;
+  border-color: #4a4a4a;
+}
+
+[data-theme="dark"] .theme-toggle-btn:hover {
+  border-color: #ff6200;
+  background-color: #2a201a;
 }
