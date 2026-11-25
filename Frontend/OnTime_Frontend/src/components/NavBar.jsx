@@ -1,23 +1,21 @@
 import React from 'react'
 import './NavBar.css'
-import {NavBarData} from './NavBarData'
-import {NavBottomData} from './NavBarData'
-import {createRoot} from "react-dom/client";
+import { NavBarData, NavBottomData } from './NavBarData'
 
-const Navbar = () => {
+const Navbar = ({ onSelectPage }) => {
     return (
         <div className="NavBar">
             <ul className="NavLogo">
-                <li className="row">
-                    <img id ="icon" src='/public/placeholder.jpg'></img>
-                    <div id = "title">OnTime</div>
+                <li className="row" onClick={() => onSelectPage?.('Dashboard')}>
+                    <img id="icon" src="/placeholder.jpg" alt="" />
+                    <div id="title">OnTime</div>
                 </li>
             </ul>
             <ul className="NavBarList">
                 {NavBarData.map((val, key) => {
                     return (
-                        <li key={key} className="row">
-                            <img id="icon" src = {val.icon}></img>
+                        <li key={key} className="row" onClick={() => onSelectPage?.(val.title)}>
+                            <img id="icon" src={val.icon} alt="" />
                             <div id="title">
                                 {val.title}
                             </div>
@@ -28,8 +26,8 @@ const Navbar = () => {
             <ul className="NavBarBottomList">
                 {NavBottomData.map((val, key) => {
                     return (
-                        <li key={key} className="row">
-                            <img id="icon" src = {val.icon}></img>
+                        <li key={key} className="row" onClick={() => onSelectPage?.(val.title)}>
+                            <img id="icon" src={val.icon} alt="" />
                             <div id="title">
                                 {val.title}
                             </div>
@@ -38,9 +36,6 @@ const Navbar = () => {
                 })}
             </ul>
         </div>
-
-
-
     )
 }
 

@@ -5,16 +5,17 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import Navbar from './components/NavBar.jsx'
 import TopTitle from './components/TopTitle.jsx'
+import Settings from "./components/SettingsPage/Settings.jsx";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [activePage, setActivePage] = useState("Dashboard")
 
   return (
     <div className="App">
-        <TopTitle
-            PageTitle={"Dashboard"}
-        />
-        <Navbar />
+      <TopTitle PageTitle={activePage} />
+      <Navbar onSelectPage={setActivePage} />
+
+      {activePage === "Settings" && <Settings />}
     </div>
   )
 }
