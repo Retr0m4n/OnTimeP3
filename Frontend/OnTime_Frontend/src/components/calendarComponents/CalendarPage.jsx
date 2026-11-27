@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { getMonday } from './dateUtils'
 import WeekController from './WeekController'
 import Calendar from './Calendar'
+import Button from '../Button/Button.jsx'
 
 // useState is built in too.
 // weekStart: the Monday of the displayed week.
@@ -21,6 +22,7 @@ function CalendarPage() {
         <>
             <div className="week-header-wrap">
                 <WeekController weekStart={weekStart} onChangeWeek={changeWeek} onToday={goToToday} />
+                <Button />
             </div>
             <Calendar weekStart={weekStart} />
         </>
