@@ -9,7 +9,7 @@ const Navbar = () => {
         <div className="NavBar">
             <ul className="NavLogo">
                 <li className="row">
-                    <img id ="icon" src='/public/placeholder.jpg'></img>
+                    <img id ="icon" src='/public/logo.png'></img>
                     <div id = "title">OnTime</div>
                 </li>
             </ul>

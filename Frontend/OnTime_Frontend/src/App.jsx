@@ -11,10 +11,14 @@ function App() {
 
   return (
     <div className="App">
-        <TopTitle
-            PageTitle={"Dashboard"}
-        />
-        <Navbar />
+        <div className="leftSection">
+            <Navbar />
+        </div>
+        <div className="rightSection">
+            <TopTitle
+                PageTitle={"Dashboard"}
+            />
+        </div>
     </div>
   )
 }
