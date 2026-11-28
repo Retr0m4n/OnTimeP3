@@ -9,12 +9,13 @@ function App() {
 
   return (
     <div className="App">
-
-        <TopTitle
-            PageTitle={"Dashboard"}
-        />
-        <Navbar />
-        <div className="PageContent">
+        <div className="leftSection">
+            <Navbar />
+        </div>
+        <div className="rightSection">
+            <TopTitle
+                PageTitle={"Dashboard"}
+            />
             <CalendarPage />
         </div>
     </div>
