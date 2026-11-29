@@ -1,0 +1,27 @@
+.clientEntry {
+    all: initial;
+    display: flex;
+    height: 20px;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid lightgray;
+    gap: 0px;
+    background-color: white;
+    font-family: "Jura", sans-serif;
+}
+
+.clientEntry:hover {
+    background-color: #eaeaea;
+    transition: 0.1s;
+}
+
+.clientEntry #container{
+    display: flex;
+    align-items: center;
+}
+
+.bookmarkImg{
+    width: 30px;
+    height: 30px;
+}
