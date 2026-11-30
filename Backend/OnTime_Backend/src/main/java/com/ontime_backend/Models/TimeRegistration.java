@@ -18,7 +18,6 @@ public class TimeRegistration {
 
     private LocalDateTime start;
     private LocalDateTime finish;
-
     private String contactPerson;
 
     @Enumerated(EnumType.STRING)
@@ -44,6 +43,82 @@ public class TimeRegistration {
 
     public void setClientInfo(Client clientInfo) {
         this.clientInfo = clientInfo;
+    }
+
+    public void setEmployee(Employee employee) {
+        this.employee = employee;
+    }
+
+    public Long getCaseID() {
+        return caseID;
+    }
+
+    public Double getTime() {
+        return time;
+    }
+
+    public void setTime(Double time) {
+        this.time = time;
+    }
+
+    public LocalDateTime getStart() {
+        return start;
+    }
+
+    public void setStart(LocalDateTime start) {
+        this.start = start;
+    }
+
+    public LocalDateTime getFinish() {
+        return finish;
+    }
+
+    public void setFinish(LocalDateTime finish) {
+        this.finish = finish;
+    }
+
+    public String getContactPerson() {
+        return contactPerson;
+    }
+
+    public void setContactPerson(String contactPerson) {
+        this.contactPerson = contactPerson;
+    }
+
+    public CostType getCostType() {
+        return costType;
+    }
+
+    public void setCostType(CostType costType) {
+        this.costType = costType;
+    }
+
+    public String getSalarySupplement() {
+        return salarySupplement;
+    }
+
+    public void setSalarySupplement(String salarySupplement) {
+        this.salarySupplement = salarySupplement;
+    }
+
+    public String getActivity() {
+        return activity;
+    }
+
+    public void setActivity(String activity) {
+        this.activity = activity;
+    }
+
+    public String getInternText() {
+        return internText;
+    }
+
+    public void setInternText(String internText) {
+        this.internText = internText;
+    }
+
+    public Employee getEmployee() {
+        return employee;
     }
 
 }

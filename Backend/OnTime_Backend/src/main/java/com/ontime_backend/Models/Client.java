@@ -11,7 +11,7 @@ public class Client {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long clientID;
 
-    private String name;
+    private String clientName;
     private String address;
     private String contactInformation;
 
@@ -30,11 +30,11 @@ public class Client {
     }
 
     public String getName() {
-        return name;
+        return clientName;
     }
 
     public void setName(String name) {
-        this.name = name;
+        this.clientName = name;
     }
 
     public String getAddress() {

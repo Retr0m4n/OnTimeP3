@@ -1,11 +1,17 @@
 package com.ontime_backend.Controllers;
 
 import com.ontime_backend.Models.Employee;
+import com.ontime_backend.Records.LoginRequest;
 import com.ontime_backend.Services.EmployeeService;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/employee")
@@ -22,5 +28,26 @@ public class EmployeeController {
         return service.register(employee);
     }
 
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginRequest request, HttpSession session) {
 
+        Optional<Employee> employee =
+                service.login(
+                        request.username(),
+                        request.password()
+                );
+
+        if (employee.isEmpty()) {
+            return ResponseEntity
+                    .status(HttpStatus.UNAUTHORIZED)
+                    .body("Wrong username or password");
+        }
+
+        session.setAttribute("employeeId",
+                employee.get().getEmployeeID());
+
+        return ResponseEntity.ok("Login successful");
+
+
+    }
 }
