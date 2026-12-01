@@ -2,6 +2,8 @@ package com.ontime_backend.Models;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 public class Employee {
 
@@ -13,6 +15,9 @@ public class Employee {
     private String email;
     private String password;
     private String department;
+
+    @OneToMany(mappedBy = "employee")
+    private List<TimeRegistration> registrations;
 
     public Employee() {
     }
