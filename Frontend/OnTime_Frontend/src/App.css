@@ -6,6 +6,10 @@
   src: url('../public/Jura.ttf') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
+:root {
+  interpolate-size: allow-keywords;
+}
+
 .App{
   height: 100%;
   display: flex;
@@ -20,6 +24,8 @@
 .rightSection{
   flex: 84.375%;
   height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 body{
