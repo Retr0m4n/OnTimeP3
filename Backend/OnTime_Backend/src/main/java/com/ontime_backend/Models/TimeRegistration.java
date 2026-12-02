@@ -2,6 +2,7 @@ package com.ontime_backend.Models;
 
 
 import com.ontime_backend.Enums.CostType;
+import com.ontime_backend.Enums.SalarySupplement;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -23,7 +24,9 @@ public class TimeRegistration {
     @Enumerated(EnumType.STRING)
     private CostType costType;
 
-    private String salarySupplement;
+    @Enumerated(EnumType.STRING)
+    private SalarySupplement salarySupplement;
+
     private String activity;
     private String internText;
 
@@ -93,11 +96,11 @@ public class TimeRegistration {
         this.costType = costType;
     }
 
-    public String getSalarySupplement() {
+    public SalarySupplement getSalarySupplement() {
         return salarySupplement;
     }
 
-    public void setSalarySupplement(String salarySupplement) {
+    public void setSalarySupplement(SalarySupplement salarySupplement) {
         this.salarySupplement = salarySupplement;
     }
 
