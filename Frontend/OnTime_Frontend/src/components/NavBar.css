@@ -67,3 +67,8 @@
     width: 100vw;
     height: 100vh;
 }
+
+[data-theme="dark"] body {
+  background-color: #141414;
+  color: #f3f3f3;
+}
