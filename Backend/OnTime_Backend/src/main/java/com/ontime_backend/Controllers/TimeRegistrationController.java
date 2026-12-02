@@ -6,10 +6,9 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/time-registrations")
@@ -26,12 +25,6 @@ public class TimeRegistrationController {
     @PostMapping("/addTimeregistration")
     public ResponseEntity<?> createRegistration(@RequestBody TimeRegistration request, HttpSession session) {
 
-        System.out.println("Start: " + request.getStart());
-        System.out.println("Finish: " + request.getFinish());
-        System.out.println("CostType: " + request.getCostType());
-        System.out.println("Activity: " + request.getActivity());
-        System.out.println("InternText: " + request.getInternText());
-
         Long employeeId = (Long) session.getAttribute("employeeId");
 
         if (employeeId == null) {
@@ -43,5 +36,21 @@ public class TimeRegistrationController {
 
         return ResponseEntity.ok(registration);
 
+    }
+
+    @GetMapping("/myRegistrations")
+    public ResponseEntity<?> getMyRegistrations(HttpSession session) {
+
+        Long employeeId = (Long) session.getAttribute("employeeId");
+
+        if (employeeId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("You must be logged in");
+        }
+
+        List<TimeRegistration> registrations =
+                service.getRegistrationsByEmployee(employeeId);
+
+        return ResponseEntity.ok(registrations);
     }
 }

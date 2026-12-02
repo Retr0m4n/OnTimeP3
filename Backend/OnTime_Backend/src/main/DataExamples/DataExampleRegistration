@@ -1,0 +1,68 @@
+
+
+1.
+//POST request to: http://localhost:8080/employee/register
+{
+   "username": "Hans Børge",
+   "email": "employee5@example.com",
+   "password": "Test1234",
+   "department": "IT"
+
+  }
+
+
+2.
+//POST request to: http://localhost:8080/employee/login
+{
+   "username": "Hans Børge",
+   "password": "Test1234"
+
+   }
+
+
+
+3.
+//POST request to: http://localhost:8080/time-registrations/addTimeregistration
+{
+    "start": "2026-12-02T08:00:00",
+    "finish": "2026-12-02T10:00:00",
+    "contactPerson": "Anders Hansen",
+    "costType": "FAK",
+    "salarySupplement": "AOK_1_1_5",
+    "activity": "Development",
+    "internText": "Backend development",
+    "clientInfo": {
+        "clientID": 2
+    }
+}
+
+4.
+//GET request to: http://localhost:8080/time-registrations/myRegistrations
+
+Result: returns:
+[
+    {
+        "activity": "Development",
+        "caseID": 4,
+        "clientInfo": {
+            "address": "adresse 45, 2, th",
+            "clientID": 2,
+            "contactInformation": "+45 12345534",
+            "name": null
+        },
+        "contactPerson": "Anders Hansen",
+        "costType": "FAK",
+        "employee": {
+            "department": "IT",
+            "email": "employee5@example.com",
+            "employeeID": 8,
+            "password": "$2a$10$FKQZ.dQJfHv2lIf33O2a9e0nh5JWZSIlDTNDv2yXX2c1BHkIO9.cK",
+            "username": "Hans Børge"
+        },
+        "finish": "2026-12-02T10:00:00",
+        "internText": "Backend development",
+        "salarySupplement": "AOK_1_1_5",
+        "start": "2026-12-02T08:00:00",
+        "time": 2.0
+    }
+]

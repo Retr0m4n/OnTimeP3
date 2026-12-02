@@ -9,6 +9,9 @@ import com.ontime_backend.Repositories.TimeRegistrationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
+import java.util.List;
+
 
 @Service
 public class TimeRegistrationService {
@@ -45,7 +48,21 @@ public class TimeRegistrationService {
             registration.setClientInfo(null);
         }
 
+        //beregning af time ud fra start og slut
+        long minutes = Duration.between(
+                registration.getStart(),
+                registration.getFinish()
+        ).toMinutes();
+
+        double hours = minutes / 60.0;
+
+        registration.setTime(hours);
+
         return registrationRepo.save(registration);
+    }
+
+    public List<TimeRegistration> getRegistrationsByEmployee(Long employeeId) {
+        return registrationRepo.findByEmployee_EmployeeID(employeeId);
     }
 
 }
