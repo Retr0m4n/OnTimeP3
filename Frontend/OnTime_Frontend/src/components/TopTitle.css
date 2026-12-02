@@ -16,3 +16,8 @@
     font-size: 400%;
     color: #fe6b00;
 }
+
+[data-theme="dark"] .TopTitle {
+  background-color: #1f1f1f;
+  border-bottom-color: #3a3a3a;
+}
