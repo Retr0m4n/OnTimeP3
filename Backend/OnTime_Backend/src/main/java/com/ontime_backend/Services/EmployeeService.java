@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class EmployeeService {
 
@@ -17,6 +19,22 @@ public class EmployeeService {
     public Employee register(Employee employee){
         employee.setPassword(bcrypt.encode(employee.getPassword()));
         return repo.save(employee);
+    }
+
+    //Method for looking employee up in DB
+    public Optional<Employee> login(String username, String password) {
+
+        Optional<Employee> employee = repo.findByUsername(username);
+
+        if (employee.isEmpty()) {
+            return Optional.empty();
+        }
+
+        if (!bcrypt.matches(password, employee.get().getPassword())) {
+            return Optional.empty();
+        }
+
+        return employee;
     }
 
 }

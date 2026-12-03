@@ -9,6 +9,4 @@ public class OnTimeBackendApplication {
     public static void main(String[] args) {
         SpringApplication.run(OnTimeBackendApplication.class, args);
     }
-
-
 }

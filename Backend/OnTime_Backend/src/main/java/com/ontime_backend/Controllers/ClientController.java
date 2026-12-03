@@ -1,0 +1,36 @@
+package com.ontime_backend.Controllers;
+
+import com.ontime_backend.Models.Client;
+import com.ontime_backend.Services.ClientService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/clients")
+public class ClientController {
+
+    private final ClientService service;
+
+    public ClientController(ClientService service) {
+        this.service = service;
+    }
+
+    @PostMapping("/addClient")
+    public Client create(@RequestBody Client client) {
+        return service.create(client);
+    }
+
+    @GetMapping("/getAllInfo")
+    public List<Client> getAll() {
+        return service.getAll();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Client> getById(@PathVariable long id) {
+        return service.getById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+}
