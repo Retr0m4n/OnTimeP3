@@ -3,6 +3,7 @@ import './App.css'
 import CalendarPage from './components/calendarComponents/CalendarPage.jsx'
 import Navbar from './components/NavBar.jsx'
 import TopTitle from './components/TopTitle.jsx'
+import DashBoard from './components/DashBoard.jsx'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -16,7 +17,7 @@ function App() {
             <TopTitle
                 PageTitle={"Dashboard"}
             />
-            <CalendarPage />
+            <DashBoard />
         </div>
     </div>
   )

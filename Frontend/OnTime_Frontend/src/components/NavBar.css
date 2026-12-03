@@ -1,6 +1,8 @@
 .NavBar {
+    width: 240px;
     height: 100%;
     background: #fe6b00;
+    position: fixed;
 }
 .NavBarList, .NavBarBottomList, .NavLogo{
     height: auto;
