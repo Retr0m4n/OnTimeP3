@@ -17,12 +17,12 @@ public class ClientController {
         this.service = service;
     }
 
-    @PostMapping
+    @PostMapping("/addClient")
     public Client create(@RequestBody Client client) {
         return service.create(client);
     }
 
-    @GetMapping
+    @GetMapping("/getAllInfo")
     public List<Client> getAll() {
         return service.getAll();
     }

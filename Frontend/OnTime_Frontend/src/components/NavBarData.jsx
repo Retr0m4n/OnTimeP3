@@ -20,11 +20,11 @@ export const NavBarData = [
 export const NavBottomData = [
     {
         title: "Settings",
-        icon: '/icons/settings.svg',
+        icon: '/icons/home.svg',
         link: "/home"
     },    {
         title: "Log Out",
-        icon: '/icons/home.svg',
+        icon: '/icons/logout.svg',
         link: "/home"
     }
 ]

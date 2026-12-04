@@ -2,6 +2,8 @@ package com.ontime_backend.Models;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 public class Client {
 
@@ -9,9 +11,12 @@ public class Client {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long clientID;
 
-    private String name;
+    private String clientName;
     private String address;
     private String contactInformation;
+
+    @OneToMany(mappedBy = "clientInfo")
+    private List<TimeRegistration> registrations;
 
     public Client() {
     }
@@ -25,11 +30,11 @@ public class Client {
     }
 
     public String getName() {
-        return name;
+        return clientName;
     }
 
     public void setName(String name) {
-        this.name = name;
+        this.clientName = name;
     }
 
     public String getAddress() {

@@ -6,9 +6,9 @@ const Navbar = ({ onSelectPage }) => {
     return (
         <div className="NavBar">
             <ul className="NavLogo">
-                <li className="row" onClick={() => onSelectPage?.('Dashboard')}>
-                    <img id="icon" src="/placeholder.jpg" alt="" />
-                    <div id="title">OnTime</div>
+                <li className="row">
+                    <img id ="icon" src='/public/placeholder.jpg'></img>
+                    <div id = "title">OnTime</div>
                 </li>
             </ul>
             <ul className="NavBarList">

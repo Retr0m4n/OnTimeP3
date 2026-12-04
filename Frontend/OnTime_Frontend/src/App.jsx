@@ -2,8 +2,6 @@ import { useState, useEffect } from 'react'
 import './App.css'
 import Navbar from './components/NavBar.jsx'
 import TopTitle from './components/TopTitle.jsx'
-import Settings from './components/SettingsPage/Settings.jsx';
-import CalendarPage from './components/calendarComponents/CalendarPage.jsx';
 
 function App() {
   // Læser adressefeltet, når siden åbnes eller genindlæses
@@ -53,17 +51,14 @@ useEffect(() => {
 
   return (
     <div className="App">
-      <TopTitle PageTitle={activePage} />
-      <Navbar onSelectPage={handleSelectPage} />
-      {activePage === 'Dashboard' && <CalendarPage />}
-      {activePage === 'Settings' && (
-    <Settings
-      theme={theme}
-      onToggleTheme={toggleTheme}
-      language={language}
-      onChangeLanguage={setLanguage}
-    />
-    )}
+
+        <TopTitle
+            PageTitle={"Dashboard"}
+        />
+        <Navbar />
+        <div className="PageContent">
+            <CalendarPage />
+        </div>
     </div>
   )
 }
