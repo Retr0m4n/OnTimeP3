@@ -1,30 +1,30 @@
-import React from "react";
-
 export const NavBarData = [
-    {
-        title: "Home",
-        icon: '/icons/home.svg',
-        link: "/home"
-    },
-    {
-        title: "Calender",
-        icon: '/icons/calender.svg',
-        link: "/home"
-    },
-    {
-        title: "Clients",
-        icon: '/icons/inventory.svg',
-        link: "/home"
-    }
-]
+  {
+    id: "Dashboard",
+    label: { en: "Home", da: "Hjem" },
+    icon: "/icons/home.svg",
+  },
+  {
+    id: "Calender",
+    label: { en: "Calendar", da: "Kalender" },
+    icon: "/icons/calender.svg",
+  },
+  {
+    id: "Clients",
+    label: { en: "Clients", da: "Kunder" },
+    icon: "/icons/inventory.svg",
+  },
+];
+
 export const NavBottomData = [
-    {
-        title: "Settings",
-        icon: '/icons/home.svg',
-        link: "/home"
-    },    {
-        title: "Log Out",
-        icon: '/icons/logout.svg',
-        link: "/home"
-    }
-]
+  {
+    id: "Settings",
+    label: { en: "Settings", da: "Indstillinger" },
+    icon: "/icons/settings.svg",
+  },
+  {
+    id: "Log Out",
+    label: { en: "Log Out", da: "Log ud" },
+    icon: "/icons/logout.svg",
+  },
+];

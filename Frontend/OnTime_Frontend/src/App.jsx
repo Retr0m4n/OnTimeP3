@@ -1,18 +1,13 @@
-import { useState, useEffect } from 'react'
-import './App.css'
-import Navbar from './components/NavBar.jsx'
-import TopTitle from './components/TopTitle.jsx'
+import { useState, useEffect } from 'react';
+import './App.css';
+import Navbar from './components/NavBar.jsx';
+import TopTitle from './components/TopTitle.jsx';
+import DashBoard from './components/DashBoard.jsx';
+import Settings from './components/SettingsPage/Settings.jsx';
+import CalendarPage from './components/calendarComponents/CalendarPage.jsx';
 
 function App() {
-  // Læser adressefeltet, når siden åbnes eller genindlæses
-  const getPageFromUrl = () => {
-    return window.location.pathname.toLowerCase() === '/settings'
-      ? 'Settings'
-      : 'Dashboard'
-  }
-
-  const [activePage, setActivePage] = useState(getPageFromUrl)
-
+  const [activePage, setActivePage] = useState('Dashboard');
 
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'light';
@@ -28,39 +23,36 @@ function App() {
   };
 
   const [language, setLanguage] = useState(() => {
-  return localStorage.getItem('language') || 'en';
-});
+    return localStorage.getItem('language') || 'en';
+  });
 
-useEffect(() => {
-  localStorage.setItem('language', language);
-}, [language]);
-
-  // Skifter side og opdaterer URL'en i browseren uden at genindlæse siden
-  const handleSelectPage = (page) => {
-    setActivePage(page)
-    const newPath = page === 'Settings' ? '/settings' : '/'
-    window.history.pushState({}, '', newPath)
-  }
-
-  // Gør at browserens tilbage- og frem-knapper virker
   useEffect(() => {
-    const handlePopState = () => setActivePage(getPageFromUrl())
-    window.addEventListener('popstate', handlePopState)
-    return () => window.removeEventListener('popstate', handlePopState)
-  }, [])
+    localStorage.setItem('language', language);
+  }, [language]);
 
   return (
     <div className="App">
+      <TopTitle PageTitle={activePage} language={language} />
+      <Navbar
+        activePage={activePage}
+        onSelectPage={setActivePage}
+        language={language}
+      />
 
-        <TopTitle
-            PageTitle={"Dashboard"}
-        />
-        <Navbar />
-        <div className="PageContent">
-            <CalendarPage />
-        </div>
+      <main className="main-content">
+        {activePage === 'Dashboard' && <DashBoard />}
+        {activePage === 'Calender' && <CalendarPage />}
+        {activePage === 'Settings' && (
+          <Settings
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            language={language}
+            onChangeLanguage={setLanguage}
+          />
+        )}
+      </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

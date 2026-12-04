@@ -55,7 +55,7 @@
   background-color: #eceef2;
 }
 
-/* Segmented pill-gruppe */
+
 .segmented-control {
   display: inline-flex;
   background-color: #f3f4f6;
@@ -103,7 +103,7 @@
   transform: scale(0.97);
 }
 
-/* Dark mode */
+
 [data-theme="dark"] .settings-subtitle,
 [data-theme="dark"] .setting-desc {
   color: #9ca3af;

@@ -1,15 +1,14 @@
 @font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-display: swap;
   font-family: 'Jura';
   font-style: normal;
   font-weight: 400;
-  src: url('../public/Jura.ttf') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  src: url('../Jura.ttf') format('truetype');
 }
 
-.App{
-  height: 100%;
-  display: flex;
-  font-family: 'Jura';
+.App {
+  min-height: 100vh;
+  width: 100%;
 }
 
 .leftSection{
@@ -22,17 +21,37 @@
   height: 100%;
 }
 
-body{
-  margin: 0px;
+body {
+  margin: 0;
   padding: 0;
-  background-color: #d9d9d9;
-
+  background-color: #f5f6f8;
+  color: #1f2937;
   /* npm install @fontsource-variable/jura */
-  font-family: 'Jura Variable', sans-serif;
+  font-family: 'Jura', sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .PageContent {
   margin-left: 240px;
   padding-top: 100px;
   box-sizing: border-box;
+}
+
+
+.main-content {
+  margin-left: 240px;
+  padding-top: 100px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+[data-theme="dark"] body {
+  background-color: #141414;
+  color: #f3f4f6;
+}
+
+[data-theme="dark"] .App,
+[data-theme="dark"] .main-content {
+  background-color: #141414;
+  color: #f3f4f6;
 }
