@@ -31,10 +31,9 @@ public class TimeRegistrationController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("You must be logged in");
         }
         // Send data videre til servicen
-        TimeRegistration registration =
-                service.createRegistration(request, employeeId);
+        service.createRegistration(request, employeeId);
 
-        return ResponseEntity.ok(registration);
+        return ResponseEntity.ok("TimeRegistration has been saved");
 
     }
 
@@ -48,9 +47,8 @@ public class TimeRegistrationController {
                     .body("You must be logged in");
         }
 
-        List<TimeRegistration> registrations =
-                service.getRegistrationsByEmployee(employeeId);
-
-        return ResponseEntity.ok(registrations);
+        return ResponseEntity.ok(
+                service.getRegistrationsByEmployee(employeeId)
+        );
     }
 }
