@@ -40,6 +40,11 @@ public class TimeRegistration {
     @JoinColumn(name = "client_id", nullable = true)
     private Client clientInfo;
 
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "driving_id", unique = true)
+    private Driving driving;
+
     public Client getClientInfo() {
         return clientInfo;
     }
@@ -124,4 +129,11 @@ public class TimeRegistration {
         return employee;
     }
 
+    public void setDriving(Driving driving) {
+        this.driving = driving;
+    }
+
+    public Driving getDriving() {
+        return driving;
+    }
 }
