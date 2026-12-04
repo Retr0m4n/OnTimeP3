@@ -45,3 +45,15 @@
     background-color: white;
     padding: 16px 64px;
 }
+
+.caseDetail{
+    margin: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    overflow-wrap: break-word;
+    width: 100%;
+    border : 3px solid #cccccc;
+    border-radius: 15px;
+    padding: 16px;
+}

@@ -1,6 +1,8 @@
 import React from 'react'
 import './clientTab.css'
 import ClientEntry from './clientEntry.jsx'
+import CasePage from './caseDetailPage.jsx'
+import ClientDetailPage from "./caseDetailPage.jsx";
 
 const clientTab = () => {
     return (
@@ -16,19 +18,27 @@ const clientTab = () => {
                 </div>
             </div>
             <div id={'tabContainer'}>
-                <div style={{fontWeight:"bold"}}>Clients</div>
+                <div style={{fontWeight:"bold",display:'flex', justifyContent:"space-between"}}>
+                    {/*<img src={'/icons/arrow_right.svg'}
+                          style={{position: 'relative', height: '40px', flex: '0%'}}></img>*/}
+                    <div style={{flex:'100%'}}>Clients</div>
+                    <div style={{flex:'0%'}}>Registrations:19</div>
+                </div>
                 <div>
-                    <ul style={{padding:'0'}}>
-                        <ClientEntry/>
-                        <ClientEntry/>
-                        <ClientEntry/>
-                        <ClientEntry/>
-                        <ClientEntry/>
-                        <ClientEntry/>
-                        <ClientEntry/>
-                        <ClientEntry/>
-                        <ClientEntry/>
-                    </ul>
+                    {/*<ClientDetailPage></ClientDetailPage>*/}
+                    {
+                        <ul style={{padding: '0'}}>
+                            <ClientEntry/>
+                            <ClientEntry/>
+                            <ClientEntry/>
+                            <ClientEntry/>
+                            <ClientEntry/>
+                            <ClientEntry/>
+                            <ClientEntry/>
+                            <ClientEntry/>
+                            <ClientEntry/>
+                        </ul>
+                    }
                 </div>
             </div>
 
