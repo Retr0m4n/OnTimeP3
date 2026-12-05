@@ -4,7 +4,32 @@ import LoggedHoursEntry from './DashboardComponents/loggedHoursEntry.jsx';
 import ClientEntry from './DashboardComponents/clientEntry.jsx';
 import './DashBoard.css';
 
-const MONTHS = ['December', 'November', 'October'];
+const translationDashboard = {
+  en: {
+    loggedHours: 'Logged Hours',
+    week: 'Week',
+    monShort: 'Mon.',
+    tueShort: 'Tue.',
+    clients: 'Clients',
+    workHourReport: 'Work Hour Report',
+    hours: 'Hours',
+    goToClient: 'Go To Client →',
+    latestRegistration: 'Latest Registration',
+    months: ['December', 'November', 'October'],
+  },
+  da: {
+    loggedHours: 'Registrerede timer',
+    week: 'Uge',
+    monShort: 'Man.',
+    tueShort: 'Tirs.',
+    clients: 'Klienter',
+    workHourReport: 'Timerapport',
+    hours: 'Timer',
+    goToClient: 'Gå til klient →',
+    latestRegistration: 'Seneste registrering',
+    months: ['December', 'November', 'Oktober'],
+  },
+};
 
 const MOCK_REPORT_ROWS = [
   { id: 1, client: 'Client Name', hours: 8 },
@@ -15,17 +40,19 @@ const MOCK_REPORT_ROWS = [
   { id: 6, client: 'Client Name', hours: 3 },
 ];
 
-const DashBoard = () => {
+const DashBoard = ({ language = 'en' }) => {
+  const t = translationDashboard[language] || translationDashboard.en;
+
   return (
     <div className="mainContainer">
       <div id="leftSection">
-        <DashBoardBox title="Logged Hours">
-          <div className="subtitle">Week 44</div>
+        <DashBoardBox title={t.loggedHours}>
+          <div className="subtitle">{t.week} 44</div>
 
           <div className="scrollBox">
             <div className="entrySubList">
               <p className="dayCounter">
-                Man.
+                {t.monShort}
                 <br />
                 00
               </p>
@@ -40,7 +67,7 @@ const DashBoard = () => {
 
             <div className="entrySubList">
               <p className="dayCounter">
-                Tirs.
+                {t.tueShort}
                 <br />
                 01
               </p>
@@ -57,21 +84,39 @@ const DashBoard = () => {
       </div>
 
       <div id="rightSection">
-        <DashBoardBox title="Clients">
+        <DashBoardBox title={t.clients}>
           <div className="scrollBox" style={{ height: '230px' }}>
-            <ClientEntry />
-            <ClientEntry />
-            <ClientEntry />
-            <ClientEntry />
-            <ClientEntry />
-            <ClientEntry />
+            <ClientEntry
+              goToLabel={t.goToClient}
+              latestLabel={t.latestRegistration}
+            />
+            <ClientEntry
+              goToLabel={t.goToClient}
+              latestLabel={t.latestRegistration}
+            />
+            <ClientEntry
+              goToLabel={t.goToClient}
+              latestLabel={t.latestRegistration}
+            />
+            <ClientEntry
+              goToLabel={t.goToClient}
+              latestLabel={t.latestRegistration}
+            />
+            <ClientEntry
+              goToLabel={t.goToClient}
+              latestLabel={t.latestRegistration}
+            />
+            <ClientEntry
+              goToLabel={t.goToClient}
+              latestLabel={t.latestRegistration}
+            />
           </div>
         </DashBoardBox>
 
-        <DashBoardBox title="Work Hour Report">
+        <DashBoardBox title={t.workHourReport}>
           <div style={{ padding: '10px 16px' }}>
             <div className="scrollBox" style={{ height: '230px' }}>
-              {MONTHS.map((month) => (
+              {t.months.map((month) => (
                 <div key={month}>
                   <p style={{ fontWeight: 'bold' }}>{month}</p>
                   <hr style={{ margin: '16px 8px', color: 'lightgray' }} />
@@ -89,7 +134,9 @@ const DashBoard = () => {
                         {String(index + 1).padStart(2, '0')}.
                       </p>
                       <p style={{ flex: '50%' }}>{row.client}</p>
-                      <p>........{row.hours} Hours</p>
+                      <p>
+                        ........{row.hours} {t.hours}
+                      </p>
                     </div>
                   ))}
                 </div>

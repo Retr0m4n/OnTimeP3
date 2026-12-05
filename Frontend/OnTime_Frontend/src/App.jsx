@@ -40,7 +40,7 @@ function App() {
       />
 
       <main className="main-content">
-        {activePage === 'Dashboard' && <DashBoard />}
+        {activePage === 'Dashboard' && <DashBoard language={language} />}
         {activePage === 'Calender' && <CalendarPage />}
         {activePage === 'Settings' && (
           <Settings
