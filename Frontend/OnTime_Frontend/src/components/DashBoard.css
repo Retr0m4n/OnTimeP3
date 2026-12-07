@@ -22,9 +22,7 @@
 .scrollBox {
   padding: 0;
   margin: 0;
-  background-color: lightgray;
 
-  flex: 1;
 
   overflow-x: hidden;
   overflow-y: auto;

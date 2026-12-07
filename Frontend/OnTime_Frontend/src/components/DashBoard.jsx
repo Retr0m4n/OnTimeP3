@@ -50,7 +50,7 @@ const DashBoard = ({ language = 'en' }) => {
 
           <div className="subtitle">{t.week} 44</div>
           {
-            <div className="scrollBox">
+            <div className="scrollBox" style={{height: '65vh'}}>
 
               <div className="entrySubList">
                 <p className="dayCounter">
@@ -89,7 +89,7 @@ const DashBoard = ({ language = 'en' }) => {
       <div id="rightSection">
         <DashBoardBox title={t.clients}>
 
-            <div className="scrollBox">
+            <div className="scrollBox" style={{height: '24vh'}}>
               <ClientEntry
                   goToLabel={t.goToClient}
                   latestLabel={t.latestRegistration}
@@ -133,7 +133,7 @@ const DashBoard = ({ language = 'en' }) => {
         <DashBoardBox title={t.workHourReport}>
 
           <div style={{padding: '10px 16px'}}>
-            <div className="scrollBox" style={{height: '230px'}}>
+            <div className="scrollBox" style={{height: '24vh'}}>
               {t.months.map((month) => (
                   <div key={month}>
                     <p style={{fontWeight: 'bold'}}>{month}</p>
