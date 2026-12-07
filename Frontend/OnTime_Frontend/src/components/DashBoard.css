@@ -1,28 +1,28 @@
-.mainContainer{
-    display: flex;
-    margin-top: auto;
-    min-height: 87.5vh;
+.mainContainer {
+  display: flex;
+  margin-top: auto;
+  min-height: 87.5vh;
 
-    font-family: "Jura", sans-serif;
+  font-family: 'Jura', sans-serif;
 }
 .dashBoard {
-    padding: 20px;
-    display: flex;
+  padding: 20px;
+  display: flex;
 }
-.mainContainer #leftSection{
-    display: flex;
-    flex-direction: column;
-    flex: 50%;
+.mainContainer #leftSection {
+  display: flex;
+  flex-direction: column;
+  flex: 50%;
 }
-.mainContainer #rightSection{
-    display: flex;
-    flex-direction: column;
-    flex: 50%;
+.mainContainer #rightSection {
+  display: flex;
+  flex-direction: column;
+  flex: 50%;
 }
 
-.scrollBox{
-    overflow: scroll;
-    height: 560px;
-    padding: 0;
-    margin: 0;
+.scrollBox {
+  overflow: scroll;
+  height: 560px;
+  padding: 0;
+  margin: 0;
 }

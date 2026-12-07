@@ -6,23 +6,23 @@
   src: url('../public/Jura.ttf') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
-.App{
+.App {
   height: 100%;
   display: flex;
   font-family: 'Jura';
 }
 
-.leftSection{
+.leftSection {
   flex: 15.625%;
   height: 100%;
 }
 
-.rightSection{
+.rightSection {
   flex: 84.375%;
   height: 100%;
 }
 
-body{
+body {
   margin: 0px;
   padding: 0;
   background-color: #d9d9d9;

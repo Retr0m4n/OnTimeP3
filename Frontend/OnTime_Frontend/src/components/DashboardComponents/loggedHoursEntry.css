@@ -1,50 +1,50 @@
 .hourEntry {
-    all: initial;
-    display: flex;
-    height: 40px;
-    margin: 10px 20px 10px 10px;
-    padding: 5px;
-    overflow: hidden;
-    border-radius: 15px;
-    border: 1px solid lightgray;
-    gap: 16px;
-    background-color: white;
-    font-family: "Jura", sans-serif;
+  all: initial;
+  display: flex;
+  height: 40px;
+  margin: 10px 20px 10px 10px;
+  padding: 5px;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 1px solid lightgray;
+  gap: 16px;
+  background-color: white;
+  font-family: 'Jura', sans-serif;
 }
 
 .hourEntry:hover {
-    background-color: #eaeaea;
-    transition: 0.1s;
+  background-color: #eaeaea;
+  transition: 0.1s;
 }
 
-.hourEntry #Box{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
+.hourEntry #Box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
-.entrySubList #dayCounter{
-    text-align: right;
-    font-size: 20px;
-    margin: 24px 0;
-    min-width: 50px;
+.entrySubList #dayCounter {
+  text-align: right;
+  font-size: 20px;
+  margin: 24px 0;
+  min-width: 50px;
 }
 
-.ClientTime{
-    padding: 5px;
-    color: #6b6375;
+.ClientTime {
+  padding: 5px;
+  color: #6b6375;
 }
-.ClientInfo{
-    width: 100%;
-    text-align: center;
+.ClientInfo {
+  width: 100%;
+  text-align: center;
 }
-.ClientInfo #Details{
-    color: #6b6375;
+.ClientInfo #Details {
+  color: #6b6375;
 }
-.seperationVerticalLine{
-    height: 100%;
-    background-color: #6b6375;
-    margin: 0px 10px;
-    padding: 0.5px;
+.seperationVerticalLine {
+  height: 100%;
+  background-color: #6b6375;
+  margin: 0px 10px;
+  padding: 0.5px;
 }
