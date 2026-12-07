@@ -6,9 +6,10 @@ import DashBoard from './components/DashBoard.jsx';
 import Settings from './components/SettingsPage/Settings.jsx';
 import CalendarPage from './components/calendarComponents/CalendarPage.jsx';
 import ClientTab from './components//clientTabComponents/clientTab.jsx'
+import LoginPage from './components/LoginComponents/LoginPage.jsx';
 
 function App() {
-  const [activePage, setActivePage] = useState('Dashboard');
+  const [activePage, setActivePage] = useState('LoginPage');
 
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'light';
@@ -31,6 +32,10 @@ function App() {
     localStorage.setItem('language', language);
   }, [language]);
 
+  if (activePage === 'LoginPage') {
+    return <LoginPage onLoginSuccess={() => setActivePage('Dashboard')} />;
+  }
+
   return (
     <div className="App">
       <TopTitle PageTitle={activePage} language={language} />
@@ -39,7 +44,6 @@ function App() {
         onSelectPage={setActivePage}
         language={language}
       />
-
       <main className="main-content">
         {activePage === 'Dashboard' && <DashBoard language={language} />}
         {activePage === 'Calender' && <CalendarPage />}
