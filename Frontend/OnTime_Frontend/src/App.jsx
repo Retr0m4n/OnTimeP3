@@ -38,13 +38,13 @@ function App() {
 
   return (
     <div className="App">
-      <TopTitle PageTitle={activePage} language={language} />
       <Navbar
         activePage={activePage}
         onSelectPage={setActivePage}
         language={language}
       />
       <main className="main-content">
+          <TopTitle PageTitle={activePage} language={language} />
         {activePage === 'Dashboard' && <DashBoard language={language} />}
         {activePage === 'Calender' && <CalendarPage />}
         {activePage === 'Settings' && (

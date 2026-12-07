@@ -47,102 +47,121 @@ const DashBoard = ({ language = 'en' }) => {
     <div className="mainContainer">
       <div id="leftSection">
         <DashBoardBox title={t.loggedHours}>
+
           <div className="subtitle">{t.week} 44</div>
+          {
+            <div className="scrollBox" style={{height: '65vh'}}>
 
-          <div className="scrollBox">
-            <div className="entrySubList">
-              <p className="dayCounter">
-                {t.monShort}
-                <br />
-                00
-              </p>
-              <ul className="hoursList">
-                <LoggedHoursEntry />
-                <LoggedHoursEntry />
-                <LoggedHoursEntry />
-                <LoggedHoursEntry />
-                <LoggedHoursEntry />
-              </ul>
-            </div>
-
-            <div className="entrySubList">
-              <p className="dayCounter">
-                {t.tueShort}
-                <br />
-                01
-              </p>
-              <ul className="hoursList">
-                <LoggedHoursEntry />
-                <LoggedHoursEntry />
-                <LoggedHoursEntry />
-                <LoggedHoursEntry />
-                <LoggedHoursEntry />
-              </ul>
-            </div>
-          </div>
+              <div className="entrySubList">
+                <p className="dayCounter">
+                  {t.monShort}
+                  <br/>
+                  00
+                </p>
+                <ul className="hoursList">
+                  <LoggedHoursEntry/>
+                  <LoggedHoursEntry/>
+                  <LoggedHoursEntry/>
+                  <LoggedHoursEntry/>
+                  <LoggedHoursEntry/>
+                </ul>
+              </div>
+              {
+                <div className="entrySubList">
+                  <p className="dayCounter">
+                    {t.tueShort}
+                    <br/>
+                    01
+                  </p>
+                  <ul className="hoursList">
+                    <LoggedHoursEntry/>
+                    <LoggedHoursEntry/>
+                    <LoggedHoursEntry/>
+                    <LoggedHoursEntry/>
+                    <LoggedHoursEntry/>
+                  </ul>
+                </div>
+              }
+            </div>}
         </DashBoardBox>
       </div>
 
       <div id="rightSection">
         <DashBoardBox title={t.clients}>
-          <div className="scrollBox" style={{ height: '230px' }}>
-            <ClientEntry
-              goToLabel={t.goToClient}
-              latestLabel={t.latestRegistration}
-            />
-            <ClientEntry
-              goToLabel={t.goToClient}
-              latestLabel={t.latestRegistration}
-            />
-            <ClientEntry
-              goToLabel={t.goToClient}
-              latestLabel={t.latestRegistration}
-            />
-            <ClientEntry
-              goToLabel={t.goToClient}
-              latestLabel={t.latestRegistration}
-            />
-            <ClientEntry
-              goToLabel={t.goToClient}
-              latestLabel={t.latestRegistration}
-            />
-            <ClientEntry
-              goToLabel={t.goToClient}
-              latestLabel={t.latestRegistration}
-            />
-          </div>
+
+            <div className="scrollBox" style={{height: '24vh'}}>
+              <ClientEntry
+                  goToLabel={t.goToClient}
+                  latestLabel={t.latestRegistration}
+              />
+              <ClientEntry
+                  goToLabel={t.goToClient}
+                  latestLabel={t.latestRegistration}
+              />
+              <ClientEntry
+                  goToLabel={t.goToClient}
+                  latestLabel={t.latestRegistration}
+              />
+              <ClientEntry
+                  goToLabel={t.goToClient}
+                  latestLabel={t.latestRegistration}
+              />
+              <ClientEntry
+                  goToLabel={t.goToClient}
+                  latestLabel={t.latestRegistration}
+              />
+              <ClientEntry
+                  goToLabel={t.goToClient}
+                  latestLabel={t.latestRegistration}
+              />
+              <ClientEntry
+                  goToLabel={t.goToClient}
+                  latestLabel={t.latestRegistration}
+              />
+              <ClientEntry
+                  goToLabel={t.goToClient}
+                  latestLabel={t.latestRegistration}
+              />
+              <ClientEntry
+                  goToLabel={t.goToClient}
+                  latestLabel={t.latestRegistration}
+              />
+            </div>
+
         </DashBoardBox>
 
         <DashBoardBox title={t.workHourReport}>
-          <div style={{ padding: '10px 16px' }}>
-            <div className="scrollBox" style={{ height: '230px' }}>
-              {t.months.map((month) => (
-                <div key={month}>
-                  <p style={{ fontWeight: 'bold' }}>{month}</p>
-                  <hr style={{ margin: '16px 8px', color: 'lightgray' }} />
 
-                  {MOCK_REPORT_ROWS.map((row, index) => (
-                    <div
-                      key={`${month}-${row.id}`}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        margin: '0 8px',
-                      }}
-                    >
-                      <p style={{ width: '28px' }}>
-                        {String(index + 1).padStart(2, '0')}.
-                      </p>
-                      <p style={{ flex: '50%' }}>{row.client}</p>
-                      <p>
-                        ........{row.hours} {t.hours}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+          <div style={{padding: '10px 16px'}}>
+            <div className="scrollBox" style={{height: '24vh'}}>
+              {t.months.map((month) => (
+                  <div key={month}>
+                    <p style={{fontWeight: 'bold'}}>{month}</p>
+                    <hr style={{margin: '16px 8px', color: 'lightgray'}}/>
+
+                    {MOCK_REPORT_ROWS.map((row, index) => (
+                        <div
+                            key={`${month}-${row.id}`}
+                            style={{
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              margin: '0 8px',
+                            }}
+                        >
+                          <p style={{width: '28px'}}>
+                            {String(index + 1).padStart(2, '0')}.
+                          </p>
+                          <p style={{flex: '50%'}}>{row.client}</p>
+                          <p>
+                            ........{row.hours} {t.hours}
+                          </p>
+                        </div>
+                    ))}
+                  </div>
               ))}
             </div>
           </div>
+
         </DashBoardBox>
       </div>
     </div>

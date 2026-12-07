@@ -5,10 +5,10 @@ import './dashBoardBox.css'
 const dashBoardBox = ({title,children}) => {
     return (
         <div className="dashBoardBox">
-            <div className="mainContent">
+            <div className="mainContent" style={{display:"flex",flexDirection:"column",flex:1}}>
                 <div className="dashBoardTitle">{title}</div>
-                <hr></hr>
-                <div>
+                <hr style={{margin: "16px 0"}}></hr>
+                <div style={{display:"flex",flexDirection: "column", flex:1, minHeight:"0"}}>
                     {children}
                 </div>
             </div>

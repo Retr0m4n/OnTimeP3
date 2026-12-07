@@ -19,13 +19,13 @@ function CalendarPage() {
     const goToToday = () => setWeekStart(getMonday(new Date()))
 
     return (
-        <>
+        <div className="calendarContainer">
             <div className="week-header-wrap">
                 <WeekController weekStart={weekStart} onChangeWeek={changeWeek} onToday={goToToday} />
                 <Button />
             </div>
             <Calendar weekStart={weekStart} />
-        </>
+        </div>
     )
 }
 export default CalendarPage
