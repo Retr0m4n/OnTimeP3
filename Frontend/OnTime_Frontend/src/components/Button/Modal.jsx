@@ -15,6 +15,8 @@ export const Modal = ({onSubmit, onCancel, onClose, children}) => {  // children
 
     const [date, setDate] = useState(currentDate); // makes a time variable and imports the time function
     const [startTime, setStartTime] = useState(currentTime);
+    const [endTime, setEndTime] = useState("");
+
 
 
     const handleChange = (e) => {
@@ -89,9 +91,13 @@ export const Modal = ({onSubmit, onCancel, onClose, children}) => {  // children
                         </div>
                         <div className={"form-group"}>
                             <label>End</label>
-                            <select>
-                                <option value={""}>18:00</option>
-                            </select>
+                            <label>End</label>
+                            <input
+                                type={"time"}
+                                value={endTime}
+                                onChange={(e) => setEndTime(e.target.value)}
+                            />
+                        </div>
                         </div>
                         <div className={"form-group"}>
                             <label>Work type</label>
