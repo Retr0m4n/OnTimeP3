@@ -5,6 +5,7 @@ import TopTitle from './components/TopTitle.jsx';
 import DashBoard from './components/DashBoard.jsx';
 import Settings from './components/SettingsPage/Settings.jsx';
 import CalendarPage from './components/calendarComponents/CalendarPage.jsx';
+import ClientTab from './components//clientTabComponents/clientTab.jsx'
 
 function App() {
   const [activePage, setActivePage] = useState('Dashboard');
