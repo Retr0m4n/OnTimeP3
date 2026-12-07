@@ -1,28 +1,35 @@
-.mainContainer{
-    display: flex;
-    margin-top: auto;
-    min-height: 87.5vh;
-
-    font-family: "Jura", sans-serif;
+.mainContainer {
+  display: flex;
+  gap: 24px;
+  min-height: 100%;
+  font-family: "Jura", sans-serif;
 }
+
 .dashBoard {
-    padding: 20px;
-    display: flex;
-}
-.mainContainer #leftSection{
-    display: flex;
-    flex-direction: column;
-    flex: 50%;
-}
-.mainContainer #rightSection{
-    display: flex;
-    flex-direction: column;
-    flex: 50%;
+  padding: 20px;
+  display: flex;
 }
 
-.scrollBox{
-    overflow: scroll;
-    height: 560px;
-    padding: 0;
-    margin: 0;
+.mainContainer #leftSection,
+.mainContainer #rightSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+  min-width: 0; 
+}
+
+.scrollBox {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 560px;
+  padding: 0;
+  margin: 0;
+}
+
+
+@media (max-width: 900px) {
+  .mainContainer {
+    flex-direction: column;
+  }
 }

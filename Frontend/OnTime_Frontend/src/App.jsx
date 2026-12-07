@@ -1,26 +1,58 @@
-import { useState } from 'react'
-import './App.css'
-import CalendarPage from './components/calendarComponents/CalendarPage.jsx'
-import Navbar from './components/NavBar.jsx'
-import TopTitle from './components/TopTitle.jsx'
-import DashBoard from './components/DashBoard.jsx'
+import { useState, useEffect } from 'react';
+import './App.css';
+import Navbar from './components/NavBar.jsx';
+import TopTitle from './components/TopTitle.jsx';
+import DashBoard from './components/DashBoard.jsx';
+import Settings from './components/SettingsPage/Settings.jsx';
+import CalendarPage from './components/calendarComponents/CalendarPage.jsx';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [activePage, setActivePage] = useState('Dashboard');
+
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('theme') || 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
+  };
+
+  const [language, setLanguage] = useState(() => {
+    return localStorage.getItem('language') || 'en';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('language', language);
+  }, [language]);
 
   return (
     <div className="App">
-        <div className="leftSection">
-            <Navbar />
-        </div>
-        <div className="rightSection">
-            <TopTitle
-                PageTitle={"Dashboard"}
-            />
-            <DashBoard />
-        </div>
+      <TopTitle PageTitle={activePage} language={language} />
+      <Navbar
+        activePage={activePage}
+        onSelectPage={setActivePage}
+        language={language}
+      />
+
+      <main className="main-content">
+        {activePage === 'Dashboard' && <DashBoard language={language} />}
+        {activePage === 'Calender' && <CalendarPage />}
+        {activePage === 'Settings' && (
+          <Settings
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            language={language}
+            onChangeLanguage={setLanguage}
+          />
+        )}
+      </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

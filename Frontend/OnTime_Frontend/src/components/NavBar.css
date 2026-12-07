@@ -1,8 +1,11 @@
 .NavBar {
-    width: 240px;
-    height: 100%;
-    background: #fe6b00;
     position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    background: #fe6b00;
+    z-index: 20;
 }
 .NavBarList, .NavBarBottomList, .NavLogo{
     height: auto;
@@ -41,28 +44,30 @@
     cursor: pointer;
     transition: background-color 0.1s;
 }
+
+.NavBarList .row.active, .NavBarBottomList .row.active {
+    background: #b85000;
+    box-shadow: inset 4px 0 0 #ffffff;
+}
+
 .row #icon{
     height: 38px;
-    filter: brightness(1000%);
+    color: white;
     display: grid;
     place-items: center;
     flex: 30%;
 }
 
-
 .row #title{
     flex: 70%;
-    margin-left: -12px;
 }
 .NavLogo .row #icon{
     height: 100%;
+    flex: 120%;
     object-fit: contain;
-    filter: brightness(100%);
-    margin-left: 10px;
 }
 .NavLogo .row #title{
-    margin-top: 20%;
-    font-size: 140%;
+    flex: 120%
 }
 
 
@@ -70,3 +75,4 @@
     width: 100vw;
     height: 100vh;
 }
+

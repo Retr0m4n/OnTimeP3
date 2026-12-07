@@ -5,52 +5,65 @@
     padding: 15px;
 
     display: flex;
-
     height: 100%;
-
     flex: 1 1 0;
     filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
 }
 
-.mainContent{
+.dashBoardBoxBody {
     width: 100%;
 }
-.mainContent hr{
+
+.dashBoardBoxBody hr {
     margin-left: 20px;
     margin-right: 20px;
+    border: none;
+    border-top: 1px solid #e5e7eb;
 }
 
-.subtitle{
+.subtitle {
     font-size: 32px;
     font-weight: bold;
     width: 100%;
     text-align: center;
 }
 
-.p{
+.p {
     padding: 10px;
 }
 
-.entrySubList{
+.entrySubList {
     padding: 0;
     display: flex;
     align-items: flex-start;
 }
 
-.entrySubList #list{
+.entrySubList .hoursList {
     padding: 0;
     width: 100%;
     flex: 1;
 }
-.entrySubList #dayCounter{
+
+.entrySubList .dayCounter {
     margin: 32px 0;
 }
 
-.dashBoardTitle{
+.dashBoardTitle {
     color: #fe6b00;
     font-size: 32px;
     width: 100%;
     text-align: center;
     margin: 0 auto;
     font-weight: bold;
+}
+
+/* Dark mode */
+[data-theme="dark"] .dashBoardBox {
+    background-color: #262626;
+    color: #f3f4f6;
+    filter: drop-shadow(0px 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+[data-theme="dark"] .dashBoardBoxBody hr {
+    border-top-color: #3f3f46;
 }
