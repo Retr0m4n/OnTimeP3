@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./Modal.css";
 
 export const Modal = ({onSubmit, onCancel, onClose, children}) => {  // children makes so that you can write text inside the app.jsx
 
     const now = new Date();
         // 'new Date()' get the current date and time
-    const currentDate = now.toLocaleDateString("da-DK");
+    const currentDate = now.toLocaleDateString("en-CA");
         // gives the date formatted as YYYY-MM-DD
     const currentTime = now.toTimeString().slice(0, 5);
         // 'toTimeString().slice(0, 5)' extras the time as HH:MM
@@ -14,7 +14,7 @@ export const Modal = ({onSubmit, onCancel, onClose, children}) => {  // children
     const [myNewtxt, setMyNewtxt] = useState("");
 
     const [date, setDate] = useState(currentDate); // makes a time variable and imports the time function
-    const [startTime, setStartTime] = useState(currentDate);
+    const [startTime, setStartTime] = useState(currentTime);
 
 
     const handleChange = (e) => {
