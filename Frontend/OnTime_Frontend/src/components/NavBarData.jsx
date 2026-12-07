@@ -1,29 +1,30 @@
 export const NavBarData = [
   {
-    title: 'Home',
-    icon: '/icons/home.svg',
-    link: '/home',
+    id: "Dashboard",
+    label: { en: "Home", da: "Hjem" },
+    icon: "/icons/home.svg",
   },
   {
-    title: 'Calender',
-    icon: '/icons/calender.svg',
-    link: '/home',
+    id: "Calender",
+    label: { en: "Calendar", da: "Kalender" },
+    icon: "/icons/calender.svg",
   },
   {
-    title: 'Clients',
-    icon: '/icons/inventory.svg',
-    link: '/home',
+    id: "Clients",
+    label: { en: "Clients", da: "Kunder" },
+    icon: "/icons/inventory.svg",
   },
 ];
+
 export const NavBottomData = [
   {
-    title: 'Settings',
-    icon: '/icons/build.svg',
-    link: '/home',
+    id: "Settings",
+    label: { en: "Settings", da: "Indstillinger" },
+    icon: "/icons/settings.svg",
   },
   {
-    title: 'Log Out',
-    icon: '/icons/logout.svg',
-    link: '/home',
+    id: "Log Out",
+    label: { en: "Log Out", da: "Log ud" },
+    icon: "/icons/logout.svg",
   },
 ];

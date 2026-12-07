@@ -1,76 +1,78 @@
 .NavBar {
-  width: 240px;
-  height: 100%;
-  background: #fe6b00;
-  position: fixed;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100%;
+    background: #fe6b00;
+    z-index: 20;
 }
-.NavBarList,
-.NavBarBottomList,
-.NavLogo {
-  height: auto;
-  padding: 0;
-  margin: 0;
-  width: 100%;
-  font-size: 24px;
+.NavBarList, .NavBarBottomList, .NavLogo{
+    height: auto;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    font-size: 24px;
 }
-.NavBarList .row,
-.NavBarBottomList .row,
-.row,
-NavLogo .row {
-  width: 100%;
-  height: 50px;
-  list-style-type: none;
-  display: flex;
-  flex-direction: row;
-  color: white;
-  align-items: center;
-  justify-content: center;
+.NavBarList .row, .NavBarBottomList .row, .row, NavLogo .row {
+    width: 100%;
+    height: 50px;
+    list-style-type: none;
+    display: flex;
+    flex-direction: row;
+    color: white;
+    align-items: center;
+    justify-content: center;
 }
-.NavBarBottomList {
-  bottom: 0;
-  position: fixed;
-  width: 240px;
+.NavBarBottomList{
+    bottom: 0;
+    position: fixed;
+    width: 240px;
 }
-.NavLogo {
-  height: 100px;
-  margin-bottom: 24px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.NavLogo{
+    height: 100px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
-.NavLogo .row {
-  height: 80px;
+.NavLogo .row{
+    height: 80px;
 }
-.NavBarList .row:hover,
-.NavBarBottomList .row:hover {
-  background: #d35e00;
-  cursor: pointer;
-  transition: background-color 0.1s;
-}
-.row #icon {
-  height: 38px;
-  filter: brightness(1000%);
-  display: grid;
-  place-items: center;
-  flex: 30%;
+.NavBarList .row:hover, .NavBarBottomList .row:hover{
+    background: #d35e00;
+    cursor: pointer;
+    transition: background-color 0.1s;
 }
 
-.row #title {
-  flex: 70%;
-  margin-left: -12px;
-}
-.NavLogo .row #icon {
-  height: 100%;
-  object-fit: contain;
-  filter: brightness(100%);
-  margin-left: 10px;
-}
-.NavLogo .row #title {
-  margin-top: 20%;
-  font-size: 140%;
+.NavBarList .row.active, .NavBarBottomList .row.active {
+    background: #b85000;
+    box-shadow: inset 4px 0 0 #ffffff;
 }
 
-.App {
-  width: 100vw;
-  height: 100vh;
+.row #icon{
+    height: 38px;
+    color: white;
+    display: grid;
+    place-items: center;
+    flex: 30%;
 }
+
+.row #title{
+    flex: 70%;
+}
+.NavLogo .row #icon{
+    height: 100%;
+    flex: 120%;
+    object-fit: contain;
+}
+.NavLogo .row #title{
+    flex: 120%
+}
+
+
+.App{
+    width: 100vw;
+    height: 100vh;
+}
+

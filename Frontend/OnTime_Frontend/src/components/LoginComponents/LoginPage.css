@@ -1,0 +1,191 @@
+@font-face {
+    font-family: 'OnTime Login';
+    src: url('/Jura.ttf') format('truetype');
+    font-display: swap;
+}
+
+
+#root:has(> .login-page) {
+    border: 0;
+}
+
+.login-page,
+.login-page * {
+    box-sizing: border-box;
+}
+
+.login-page {
+    --login-orange: #fe6b00;
+
+    display: grid;
+    grid-template-columns: 42% 58%;
+    flex: 1;
+    min-height: 100svh;
+    width: 100%;
+    background: #ffffff;
+    color: #171717;
+    color-scheme: light;
+    font-family: system-ui, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.login-page .login-brand {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(24px, 3vw, 48px);
+    background: var(--login-orange);
+}
+
+.login-page .login-brand-name {
+    color: #ffffff;
+    font-family: 'OnTime Login', sans-serif;
+    font-size: clamp(48px, 5vw, 80px);
+    line-height: 1.1;
+}
+
+.login-page .login-brand-logo {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 32px 0 56px;
+}
+
+.login-page .login-brand-logo img {
+    display: block;
+    width: min(72%, 340px);
+    height: auto;
+    object-fit: contain;
+}
+
+.login-page .login-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(28px, 6vw, 96px);
+}
+
+.login-page .login-form-container {
+    width: 100%;
+    max-width: 540px;
+}
+
+.login-page h1 {
+    margin: 0 0 16px;
+    color: #171717;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+}
+
+.login-page .login-subtitle {
+    margin: 0 0 44px;
+    color: #666666;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+
+.login-page .login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.login-page .login-field label {
+    font-weight: 650;
+}
+
+.login-page .login-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 58px;
+    padding: 14px 18px;
+    border: 1px solid #8a8a8a;
+    border-radius: 8px;
+    background: #f7f7f7;
+    color: #171717;
+    font: inherit;
+}
+
+.login-page .login-field input::placeholder {
+    color: #707070;
+    opacity: 1;
+}
+
+.login-page .login-field input:focus-visible,
+.login-page .login-submit:focus-visible {
+    outline: 3px solid #8a3600;
+    outline-offset: 3px;
+}
+
+.login-page .Errormessage {
+    min-height: 1.5em;
+    margin: 0 0 20px;
+    color: #b42318;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.login-page .login-submit {
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--login-orange);
+    color: #111111;
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-page .login-submit:hover {
+    background: #e96000;
+}
+
+@media (max-width: 760px) {
+    .login-page {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    .login-page .login-brand {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 180px;
+        padding: 24px;
+    }
+
+    .login-page .login-brand-name {
+        font-size: clamp(36px, 8vw, 56px);
+    }
+
+    .login-page .login-brand-logo {
+        flex: 0 0 88px;
+        padding: 0;
+    }
+
+    .login-page .login-brand-logo img {
+        width: 88px;
+    }
+
+    .login-page .login-content {
+        align-items: flex-start;
+        padding: 40px 24px 48px;
+    }
+
+    .login-page h1 {
+        font-size: clamp(1.8rem, 7vw, 2.4rem);
+    }
+
+    .login-page .login-subtitle {
+        margin-bottom: 32px;
+    }
+}
