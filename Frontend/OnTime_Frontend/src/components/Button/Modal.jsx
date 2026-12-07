@@ -3,8 +3,19 @@ import "./Modal.css";
 
 export const Modal = ({onSubmit, onCancel, onClose, children}) => {  // children makes so that you can write text inside the app.jsx
 
+    const now = new Date();
+        // 'new Date()' get the current date and time
+    const currentDate = now.toLocaleDateString("da-DK");
+        // gives the date formatted as YYYY-MM-DD
+    const currentTime = now.toTimeString().slice(0, 5);
+        // 'toTimeString().slice(0, 5)' extras the time as HH:MM
+
     const [mytxt, setMytxt] = useState("");
     const [myNewtxt, setMyNewtxt] = useState("");
+
+    const [date, setDate] = useState(currentDate); // makes a time variable and imports the time function
+    const [startTime, setStartTime] = useState(currentDate);
+
 
     const handleChange = (e) => {
         setMytxt(e.target.value)
@@ -64,15 +75,17 @@ export const Modal = ({onSubmit, onCancel, onClose, children}) => {  // children
                     <div className="dropdown-row">
                         <div className={"form-group"}>
                             <label>Date</label>
-                            <select>
-                                <option value={""}>02-22-2026</option>
-                            </select>
+                            <input
+                                type={"date"}
+                                value={date}
+                                onChange={(e) => setDate(e.target.value)}/>
                         </div>
                         <div className={"form-group"}>
                             <label>Start</label>
-                            <select>
-                                <option value={""}>13:00</option>
-                            </select>
+                            <input
+                                type={"time"}
+                                value={startTime}
+                                onChange={(e) => setStartTime(e.target.value)}/>
                         </div>
                         <div className={"form-group"}>
                             <label>End</label>
