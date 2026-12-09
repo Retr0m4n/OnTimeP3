@@ -1,13 +1,14 @@
 .calendar {
     max-width: 100%;
     margin: 0 0 2rem;
+    padding: 1.5rem 2rem;
     box-sizing: border-box;
     min-width: 550px;
 
     background: #ffffff;
     border: 1px solid #8884;
     border-radius: 20px;
-    padding: 16px;
+
 
 }
 
@@ -18,17 +19,11 @@
     padding: 16px;
 }
 
-.week-number{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.5rem;
-}
-
 .week-header-wrap {
     max-width: 100%;
-    margin: 2rem 0 1rem;
+    margin: 2rem 0 0;
     box-sizing: border-box;
+    background: #bbffb9;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -36,61 +31,53 @@
 
 .week-header {
     display: flex;
-    justify-content: left;
+    justify-content: space-between;
     align-items: center;
-    width: 800px;
+    width: 440px;
     min-width: 250px;
     margin: 0;
     padding: 0;
-    height: 46px;
     box-sizing: border-box;
+    background: #e2beff;
 }
 
 .date-display{
-    color: black;
-    font-size: 2rem;
+    color: #ffffff;
+    font-size: 22px;
     align-items: center;
-    margin: 0 12px;
+
 }
 
 .week-controller{
     display: flex;
+    background: #a6c8ff;
 }
 
 .week-controller-buttons{
     margin: 2px;
-    font-size: 24px;
-    border-radius: 10px;
-    background: white;
+    font-size: 20px;
+    border-radius: 5px;
+    background: #f0ecf1;
     border: none;
-    color: black;
-    padding: 2px 10px;
-    height: 46px;
+    color: #0041b8;
+    padding: 6px 10px;
     text-align: center;
     display: inline-block;
 
     cursor: pointer;
-    filter: drop-shadow(0 1px 4px rgba(0,0,0,0.2));
-}
-.week-controller-buttons:hover{
-    background-color: #eaeaea;
 }
 
 .today-button {
-    width: 200px;
+    width: auto;
     padding: 0 26px;
-    font-family: "Jura", sans-serif;
 }
 
 
 .week-grid {
     display: grid;
-    grid-template-columns: 10rem repeat(7, 1fr);
+    grid-template-columns: 4rem repeat(7, 1fr);
     color: #000000;
-}
-
-.week-number{
-    border-bottom: 1px solid #8884;
+    background: #eb00ff;
 }
 
 .day-header {
@@ -99,46 +86,48 @@
     align-items: center;
     padding: 0.5rem 0;
     border-bottom: 1px solid #8884;
-    border-left: 1px solid #8884;
-    background: white;
+    background: #2ef3f3;
     font-size: 18px;
 }
-
-.day-header strong {
-    height: 30px;
-    width: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-
-.day-header.today{
-    background-color: #eff6ff;
-}
-
 .day-header.today strong {
-    color: #ffffff;
-    border-radius: 50%;
-    background-color: #007698;
+    text-decoration: underline;
+    color: #98c0ff;
 }
 
 .time-label {
-    font-size: 1.2rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    font-size: 0.8rem;
+    text-align: right;
     padding-right: 0.5rem;
     border-right: 1px solid #8884;
-    border-top: 1px solid #8884;
+    background: #ffdeca;
     color: #000000;
+    font-size: 18px;
 }
 
 .slot {
+    position: relative;
     height: 4rem;
+    box-sizing: border-box;
     border-right: 1px solid #8884;
     border-bottom: 1px solid #8884;
+    background: #ffe4e4;
+    overflow: visible;
+}
 
+.calendar-event {
+    position: absolute;
+    z-index: 1;
+    left: 2px;
+    right: 2px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 2px 4px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    background: #a6c8ff;
+    color: #172554;
+    font-size: 0.75rem;
+    line-height: 1.2;
 }
 

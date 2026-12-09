@@ -29,7 +29,10 @@ public class TimeRegistration {
 
     private String activity;
     private String internText;
-
+    private String externText;
+    private String reminder;
+    private int projectNumber;
+    private int caseNumber;
 
     @ManyToOne
     @JoinColumn(name = "employee_id", nullable = false)
@@ -135,5 +138,37 @@ public class TimeRegistration {
 
     public Driving getDriving() {
         return driving;
+    }
+
+    public void setExternText(String externText) {
+        this.externText = externText;
+    }
+
+    public String getExternText() {
+        return externText;
+    }
+
+    public void setReminder(String reminder) {
+        this.reminder = reminder;
+    }
+
+    public String getReminder() {
+        return reminder;
+    }
+
+    public void setProjectNumber(int projectNumber) {
+        this.projectNumber = projectNumber;
+    }
+
+    public int getProjectNumber() {
+        return projectNumber;
+    }
+
+    public void setCaseNumber(int caseNumber) {
+        this.caseNumber = caseNumber;
+    }
+
+    public int getCaseNumber() {
+        return caseNumber;
     }
 }
