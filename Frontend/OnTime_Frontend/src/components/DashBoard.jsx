@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import DashBoardBox from './DashboardComponents/dashBoardBox.jsx';
 import LoggedHoursEntry from './DashboardComponents/loggedHoursEntry.jsx';
 import ClientEntry from './DashboardComponents/clientEntry.jsx';
@@ -42,6 +42,23 @@ const MOCK_REPORT_ROWS = [
 
 const DashBoard = ({ language = 'en' }) => {
   const t = translationDashboard[language] || translationDashboard.en;
+
+  //variable clients til at hente klienter fra backend
+  const [clients, setClients] = useState([]);
+
+  //benytter useEffect for at hente info fra backend via fetch
+  useEffect(() => {
+
+    fetch("http://localhost:8080/clients/getAllInfo")
+        .then(response => response.json())
+        .then(data => {
+          setClients(data);
+        })
+        .catch(error => {
+          console.error("Error fetching clients:", error);
+        });
+
+  }, []);
 
   return (
     <div className="mainContainer">
@@ -90,42 +107,14 @@ const DashBoard = ({ language = 'en' }) => {
         <DashBoardBox title={t.clients}>
 
             <div className="scrollBox" style={{height: '24vh'}}>
-              <ClientEntry
-                  goToLabel={t.goToClient}
-                  latestLabel={t.latestRegistration}
-              />
-              <ClientEntry
-                  goToLabel={t.goToClient}
-                  latestLabel={t.latestRegistration}
-              />
-              <ClientEntry
-                  goToLabel={t.goToClient}
-                  latestLabel={t.latestRegistration}
-              />
-              <ClientEntry
-                  goToLabel={t.goToClient}
-                  latestLabel={t.latestRegistration}
-              />
-              <ClientEntry
-                  goToLabel={t.goToClient}
-                  latestLabel={t.latestRegistration}
-              />
-              <ClientEntry
-                  goToLabel={t.goToClient}
-                  latestLabel={t.latestRegistration}
-              />
-              <ClientEntry
-                  goToLabel={t.goToClient}
-                  latestLabel={t.latestRegistration}
-              />
-              <ClientEntry
-                  goToLabel={t.goToClient}
-                  latestLabel={t.latestRegistration}
-              />
-              <ClientEntry
-                  goToLabel={t.goToClient}
-                  latestLabel={t.latestRegistration}
-              />
+              {clients.map(client => (
+                  <ClientEntry
+                      key={client.clientID}
+                      client={client}
+                      goToLabel={t.goToClient}
+                      latestLabel={t.latestRegistration}
+                  />
+              ))}
             </div>
 
         </DashBoardBox>

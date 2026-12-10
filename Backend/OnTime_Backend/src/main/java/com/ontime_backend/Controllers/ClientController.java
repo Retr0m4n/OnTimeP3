@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/clients")
+@CrossOrigin(origins = "http://localhost:5174", allowCredentials = "true")
 public class ClientController {
 
     private final ClientService service;

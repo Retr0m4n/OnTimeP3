@@ -105,10 +105,29 @@
 }
 
 .slot {
+    position: relative;
     height: 4rem;
+    box-sizing: border-box;
     border-right: 1px solid #8884;
     border-bottom: 1px solid #8884;
     background: #ffe4e4;
+    overflow: visible;
+}
 
+.calendar-event {
+    position: absolute;
+    z-index: 1;
+    left: 2px;
+    right: 2px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 2px 4px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    background: #a6c8ff;
+    color: #172554;
+    font-size: 0.75rem;
+    line-height: 1.2;
 }
 

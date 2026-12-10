@@ -1,7 +1,7 @@
 import './LoginPage.css'
 import { useState } from 'react'
 
-function LoginPage() {
+function LoginPage({ onLoginSuccess }) {
     const [ErrorMessage, SetErrorMessage] = useState('')
 
     async function handleSubmit(event) {
@@ -18,7 +18,7 @@ function LoginPage() {
         }
 
         try {
-            const response = await fetch('/employee/login', {
+            const response = await fetch('http://localhost:8080/employee/login', {
                 method: 'POST',
                 headers: new Headers({ 'Content-Type': 'application/json' }),
                 body: JSON.stringify(LoginCredentials),
@@ -27,8 +27,12 @@ function LoginPage() {
 
             await response.text()
 
-            if (response.ok) {
-                return window.location.assign('/')
+            if (response.status === 200) {
+                if (onLoginSuccess) {
+                    onLoginSuccess()
+                } else {
+                    window.location.assign('/')
+                }
             }
             else if (response.status === 401) {
                 SetErrorMessage('Username or password is incorrect')

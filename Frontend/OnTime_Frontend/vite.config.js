@@ -9,6 +9,7 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/employee': 'http://localhost:8080',
+      '/time-registrations': 'http://localhost:8080',
     },
   },
 })

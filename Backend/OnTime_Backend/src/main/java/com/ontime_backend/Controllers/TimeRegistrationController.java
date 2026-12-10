@@ -12,6 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/time-registrations")
+@CrossOrigin(origins = "http://localhost:5174", allowCredentials = "true")
 public class TimeRegistrationController {
 
     //implementing service-layer
