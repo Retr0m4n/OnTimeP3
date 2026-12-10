@@ -1,123 +1,122 @@
-.modal-container{
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: rgba(0,0,0, 0.5);
+.modal-container {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
 }
 
 .modal {
-    background-color: white;
-    border-radius: 5px;
-    padding: 2rem;
-    width: 50em;
-    box-sizing: border-box;
+  background-color: white;
+  border-radius: 5px;
+  padding: 2rem;
+  width: 50em;
+  box-sizing: border-box;
 }
 
-
-.btn-submit{
-    background-color: white;
-    color: black;
+.btn-submit {
+  background-color: white;
+  color: black;
 }
 
-.btn-cancel{
-    background-color: #cccccc;
-    color: black;
+.btn-cancel {
+  background-color: #cccccc;
+  color: black;
 }
 
 .modal-close {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .modal-title {
-    justify-content: flex-start;
+  justify-content: flex-start;
 }
 
 .modal-header {
-    display: flex;
-    justify-content: flex-end;
-    font-size: 2rem;
+  display: flex;
+  justify-content: flex-end;
+  font-size: 2rem;
 }
 
-.modal-content{
-    margin-bottom: 2rem;
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 20px;
+.modal-content {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
 }
 
 .modal-footer {
-    display: flex;
-    justify-content: space-evenly;
+  display: flex;
+  justify-content: space-evenly;
 }
 
 .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    margin-bottom:10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
 }
 
-.form-group label{
-    font-size: 14px;
+.form-group label {
+  font-size: 14px;
 }
 
-.radio-options{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 10px;
+.radio-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
 }
 
-.surcharge{
-    display: flex;
-    flex-direction: column;
+.surcharge {
+  display: flex;
+  flex-direction: column;
 }
 
 .form-group select {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    background-color: white;
-    cursor: pointer;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: white;
+  cursor: pointer;
 }
 
-.description textarea{
-    width: 100%;
-    height: 100px;
-    resize: vertical;
-    box-sizing: border-box;
-    padding: 8px;
+.description textarea {
+  width: 100%;
+  height: 100px;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 8px;
 }
 
-.internal-description label{
-    display: flex;
-    flex-direction: column;
+.internal-description label {
+  display: flex;
+  flex-direction: column;
 }
 
-.external-description label{
-    display: flex;
-    flex-direction: column;
+.external-description label {
+  display: flex;
+  flex-direction: column;
 }
 
-.dropdown-row{
-    display: flex;
-    gap: 15px;
-    width: 100%;
+.dropdown-row {
+  display: flex;
+  gap: 15px;
+  width: 100%;
 }
 
 .dropdown-row .form-group {
-    flex: 1;
-    min-width: 0;
+  flex: 1;
+  min-width: 0;
 }
 
 .dropdown-row select {
-    width: 100%;
-    box-sizing: border-box;
+  width: 100%;
+  box-sizing: border-box;
 }

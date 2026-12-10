@@ -1,0 +1,30 @@
+name: Backend
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  backend-build-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Backend/OnTime_Backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '27'
+          cache: maven
+          cache-dependency-path: Backend/OnTime_Backend/pom.xml
+      - run: chmod +x mvnw
+      # Unit tests + Testcontainers integration tests (Docker is preinstalled on ubuntu runners) + JaCoCo coverage check
+      - run: ./mvnw -B verify
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report
+          path: Backend/OnTime_Backend/target/site/jacoco
+          if-no-files-found: ignore

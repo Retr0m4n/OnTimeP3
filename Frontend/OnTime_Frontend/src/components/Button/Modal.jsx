@@ -91,7 +91,6 @@ import "./Modal.css";
                             </div>
                             <div className={"form-group"}>
                                 <label>End</label>
-                                <label>End</label>
                                 <input
                                     type={"time"}
                                     value={endTime}
