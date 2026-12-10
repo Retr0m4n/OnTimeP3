@@ -42,7 +42,8 @@ function App() {
       <main className="main-content">
           <TopTitle PageTitle={activePage} language={language} />
         {activePage === 'Dashboard' && <DashBoard language={language} />}
-        {activePage === 'Calender' && <CalendarPage />}
+          {activePage === 'Calender' && <CalendarPage />}
+          {activePage === 'Clients' && <ClientTab />}
         {activePage === 'Settings' && (
           <Settings
             theme={theme}
