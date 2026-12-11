@@ -24,7 +24,8 @@ function Button() {
         className={'modal-btn modal-btn-open'}
         onClick={() => setModalOpen(true)}
       >
-        create
+        <div style={{color:"#fe6b00",fontSize:"2rem"}}>+</div>
+        <div>Create</div>
       </button>
       {modalOpen &&
         createPortal(
