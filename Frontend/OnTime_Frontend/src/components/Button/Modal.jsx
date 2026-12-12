@@ -1,345 +1,565 @@
-import { useEffect, useState } from "react";
-import "./Modal.css";
 
-    export const Modal = ({onSubmit, onCancel, onClose, children}) => {  // children makes so that you can write text inside the app.jsx
+import { useEffect, useState } from "react"
+import "./Modal.css"
 
-    const now = new Date();
-        // 'new Date()' get the current date and time
-    const currentDate = now.toLocaleDateString("en-CA");
-        // gives the date formatted as YYYY-MM-DD
-    const currentTime = now.toTimeString().slice(0, 5);
-        // 'toTimeString().slice(0, 5)' extras the time as HH:MM
+// Formaterer datoen til YYYY-MM-DD
+function getCurrentDate() {
+    const date = new Date()
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
 
-    const [mytxt, setMytxt] = useState("");
-    const [myNewtxt, setMyNewtxt] = useState("");
-    const [contactPerson, setContactPerson] = useState("");
+    return `${year}-${month}-${day}`
+}
 
-    const [date, setDate] = useState(currentDate); // makes a time variable and imports the time function
-    const [startTime, setStartTime] = useState(currentTime);
-    const [endTime, setEndTime] = useState("");
-    const [clients, setClients] = useState([]);
-    const [clientsLoading, setClientsLoading] = useState(false);
-    const [clientsError, setClientsError] = useState("");
-    const [submissionError, setSubmissionError] = useState("");
-    const [isSubmitting, setIsSubmitting] = useState(false);
+// Formaterer tidspunktet til HH:MM
+function getCurrentTime() {
+    const date = new Date()
 
-    const handleSubmit = async (event) => {
-        event.preventDefault();
-        setSubmissionError("");
+    return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
+}
 
-        const formData = new FormData(event.currentTarget);
-        const address1 = String(formData.get("address1") || "").trim();
-        const address2 = String(formData.get("address2") || "").trim();
-        const distanceKm = String(formData.get("distanceKm") || "").trim();
-        const hasDrivingDetails = address1 || address2 || distanceKm;
+// Formular til både oprettelse og redigering af tidsregistreringer
+export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
 
-        if (hasDrivingDetails && (!address1 || !address2 || !distanceKm)) {
-            setSubmissionError("Fill in Address 1, Address 2 and Km to add mileage allowance.");
-            return;
+    const isEditing = registration !== null && registration !== undefined
+
+    const closeModal = onCancel || onClose
+
+    const [date, setDate] = useState(
+        registration?.start?.slice(0, 10) || getCurrentDate()
+    )
+
+    const [startTime, setStartTime] = useState(
+        registration?.start?.slice(11, 16) || getCurrentTime()
+    )
+
+    const [endTime, setEndTime] = useState(
+        registration?.finish?.slice(11, 16) || ''
+    )
+
+    const [clientID, setClientID] = useState(
+        String(registration?.clientInfo?.clientID ?? '')
+    )
+
+    const [projectNumber, setProjectNumber] = useState(
+        String(registration?.projectNumber ?? '')
+    )
+
+    const [caseNumber, setCaseNumber] = useState(
+        String(registration?.caseNumber ?? '')
+    )
+
+    const [costType, setCostType] = useState(
+        registration?.costType || "FAK"
+    )
+
+    const [activity, setActivity] = useState(
+        registration?.activity || ''
+    )
+
+    const [reminder, setReminder] = useState(
+        registration?.reminder || ''
+    )
+
+    const [salarySupplement, setSalarySupplement] = useState(
+        registration?.salarySupplement || "NOTHING"
+    )
+
+    const [contactPerson, setContactPerson] = useState(
+        registration?.contactPerson || ''
+    )
+
+    const [externText, setExternText] = useState(
+        registration?.externText || ''
+    )
+
+    const [internText, setInternText] = useState(
+        registration?.internText || ''
+    )
+
+    // Kørselsoplysninger
+    const [address1, setAddress1] = useState(
+        registration?.driving?.address1 || ''
+    )
+
+    const [address2, setAddress2] = useState(
+        registration?.driving?.address2 || ''
+    )
+
+    const [distanceKm, setDistanceKm] = useState(
+        registration?.driving?.distanceKm ?? ''
+    )
+
+    // Klienter og statusbeskeder
+    const [clients, setClients] = useState([])
+    const [clientsLoading, setClientsLoading] = useState(false)
+    const [clientsError, setClientsError] = useState('')
+    const [submissionError, setSubmissionError] = useState('')
+    const [isSubmitting, setIsSubmitting] = useState(false)
+
+    // Henter listen over tilgængelige clients
+    useEffect(() => {
+        async function loadClients() {
+            try {
+                setClientsLoading(true)
+                setClientsError('')
+
+                const response = await fetch(
+                    'http://localhost:8080/clients/getAllInfo',
+                    {
+                        credentials: 'include',
+                    }
+                )
+
+                if (!response.ok) {
+                    throw new Error('Could not load clients.')
+                }
+
+                const data = await response.json()
+                const clientList = Array.isArray(data) ? data : [data]
+
+                setClients(clientList)
+
+            } catch (error) {
+                setClientsError(error.message)
+            } finally {
+                setClientsLoading(false)
+            }
+        }
+
+        loadClients()
+    }, [])
+
+    // Sender formularens data til backend
+    async function handleSubmit(event) {
+        event.preventDefault()
+        setSubmissionError('')
+
+        const hasDrivingDetails =
+            address1.trim() || address2.trim() || distanceKm !== ''
+
+        // Kontrollerer at alle kørselsoplysninger er udfyldt
+        if (
+            hasDrivingDetails &&
+            (!address1.trim() || !address2.trim() || distanceKm === '')
+        ) {
+            setSubmissionError(
+                'Fill in Address 1, Address 2 and Km to add mileage allowance.'
+            )
+            return
         }
 
         const payload = {
-            start: `${formData.get("date")}T${formData.get("startTime")}:00`,
-            finish: `${formData.get("date")}T${formData.get("endTime")}:00`,
-            costType: formData.get("costType"),
-            salarySupplement: formData.get("salarySupplement"),
-            activity: formData.get("activity"),
-            internText: formData.get("internText"),
-            externText: formData.get("externText"),
-            reminder: formData.get("reminder"),
-            projectNumber: Number(formData.get("projectNumber")),
-            caseNumber: Number(formData.get("caseNumber")),
-            contactPerson: formData.get("contactPerson"),
-            clientInfo: {
-                clientID: Number(formData.get("clientID")),
-            },
-            ...(hasDrivingDetails && {
-                driving: {
-                    address1,
-                    address2,
-                    distanceKm: Number(distanceKm),
-                },
-            }),
-        };
+            start: `${date}T${startTime}:00`,
+            finish: `${date}T${endTime}:00`,
+            costType,
+            salarySupplement,
+            activity,
+            internText,
+            externText,
+            reminder,
+            projectNumber: Number(projectNumber),
+            caseNumber: Number(caseNumber),
+            contactPerson,
 
-        setIsSubmitting(true);
+            clientInfo: clientID
+                ? { clientID: Number(clientID) }
+                : null,
+
+            driving: hasDrivingDetails
+                ? {
+                    address1: address1.trim(),
+                    address2: address2.trim(),
+                    distanceKm: Number(distanceKm),
+                }
+                : null,
+        }
+
+        // Vælger POST til nye registreringer og PUT til eksisterende
+        const url = isEditing
+            ? `http://localhost:8080/time-registrations/update/${registration.caseId}`
+            : 'http://localhost:8080/time-registrations/addTimeregistration'
 
         try {
-            const response = await fetch("/time-registrations/addTimeregistration", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include",
+            setIsSubmitting(true)
+
+            const response = await fetch(url, {
+                method: isEditing ? 'PUT' : 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                credentials: 'include',
                 body: JSON.stringify(payload),
-            });
+            })
 
             if (!response.ok) {
-                const errorMessage = await response.text();
-                throw new Error(errorMessage || `Could not create task (HTTP ${response.status}).`);
+                const errorMessage = await response.text()
+                throw new Error(
+                    errorMessage || 'Could not save registration.'
+                )
             }
 
-            onSubmit("Task created");
+            onSubmit(isEditing ? 'Task updated' : 'Task created')
+
         } catch (error) {
-            setSubmissionError(
-                error instanceof Error ? error.message : "Could not create task."
-            );
+            setSubmissionError(error.message)
         } finally {
-            setIsSubmitting(false);
+            setIsSubmitting(false)
         }
-    };
+    }
 
-    useEffect(() => {
-        const loadClients = async () => {
-            setClientsLoading(true);
-            setClientsError("");
+    // Sletter en eksisterende tidsregistrering
+    async function handleDelete() {
 
-            try {
-                const response = await fetch("http://localhost:8080/clients/getAllInfo", {
-                    method: "GET",
-                    credentials: "include",
-                });
+        const confirmed = window.confirm(
+            "Are you sure you want to delete this registration?"
+        )
 
-                if (!response.ok) {
-                    throw new Error(`Could not load clients (HTTP ${response.status}).`);
+        if (!confirmed) return
+
+        setSubmissionError('')
+
+        try {
+            setIsSubmitting(true)
+
+            const response = await fetch(
+                `http://localhost:8080/time-registrations/delete/${registration.caseId}`,
+                {
+                    method: "DELETE",
+                    credentials: "include"
                 }
+            )
 
-                const data = await response.json();
-                const clientList = Array.isArray(data) ? data : [data];
-                const hasValidClientData = clientList.every(
-                    (client) =>
-                        client &&
-                        (typeof client.clientID === "number" || typeof client.clientID === "string") &&
-                        typeof client.name === "string"
-                );
-
-                if (!hasValidClientData) {
-                    throw new Error("The server returned client data in an unexpected format.");
-                }
-
-                setClients(clientList);
-            } catch (error) {
-                setClientsError(
-                    error instanceof Error ? error.message : "Could not load clients."
-                );
-            } finally {
-                setClientsLoading(false);
+            if (!response.ok) {
+                const errorMessage = await response.text()
+                throw new Error(
+                    errorMessage || "Could not delete registration."
+                )
             }
-        };
 
-        loadClients();
-    }, []);
+            // Luk modal og genindlæs kalenderen
+            onSubmit("Task deleted")
 
-    const handleChange = (e) => {
-        setMytxt(e.target.value)
-    };
-    const handleNewChange = (e) => {
-        setMyNewtxt(e.target.value)
-    };
-    const handleContactPersonChange = (e) => {
-        setContactPerson(e.target.value)
-    };
+        } catch (error) {
+            setSubmissionError(error.message)
+        } finally {
+            setIsSubmitting(false)
+        }
+    }
 
-        return (
-            <div className={"modal-container"}
-                 onClick={e =>{
-                     if(e.target.className === "modal-container") {  // this if-statement makes it so that when the background is clicked, and only the background that it will close the modal, instead of also closing hte modal, when modal clicked
-                         onClose("Window was closed")}
-                 }}>
-                <form className={"modal"} onSubmit={handleSubmit}>
-                    <div className={"form-group"}>
-                        <div className={"modal-header"}>
-                            <p className={"modal-close"} onClick = {()=>onClose("Window was closed")}>&times;</p>
-                            {/*    the '&times' creates an 'x' for modal, and 'onclick' and 'onClose' makes that something happens when the 'x' is clicked*/}
-                        </div>
-                        <div className={"modal-title"}>
-                            <h3>Create task</h3>
-                        </div>
+    return (
+        <div
+            className="modal-container"
+            onClick={event => {
+                if (event.target === event.currentTarget) {
+                    closeModal()
+                }
+            }}
+        >
+            <form className="modal" onSubmit={handleSubmit}>
+
+                <div className="form-group">
+                    <div className="modal-header">
+                        <button
+                            type="button"
+                            className="modal-close"
+                            onClick={closeModal}
+                        >
+                            &times;
+                        </button>
                     </div>
-                    <div className={"modal-content"}>
-                        {children}
 
-                        <div className="dropdown-row">
-                            <div className={"form-group"}>
-                                <label htmlFor="client-select">Client</label>
-                                <select id="client-select" name="clientID" required disabled={clientsLoading}>
-                                    <option value={""}>
-                                        {clientsLoading ? "Loading clients..." : "Name of client or company"}
+                    <div className="modal-title">
+                        <h3>{isEditing ? 'Edit task' : 'Create task'}</h3>
+                    </div>
+                </div>
+
+                <div className="modal-content">
+
+                    <div className="dropdown-row">
+
+                        <div className="form-group">
+                            <label htmlFor="client-select">Client</label>
+
+                            <select
+                                id="client-select"
+                                name="clientID"
+                                value={clientID}
+                                onChange={event => setClientID(event.target.value)}
+                                disabled={clientsLoading}
+                            >
+                                <option value="">
+                                    {clientsLoading
+                                        ? 'Loading clients...'
+                                        : 'No client'}
+                                </option>
+
+                                {clients.map(client => (
+                                    <option
+                                        key={client.clientID}
+                                        value={client.clientID}
+                                    >
+                                        {client.name}
                                     </option>
-                                    {clients.map((client) => (
-                                        <option key={client.clientID} value={client.clientID}>
-                                            {client.name}
-                                        </option>
-                                    ))}
-                                </select>
-                                {!clientsLoading && !clientsError && clients.length === 0 && (
-                                    <span>No clients found.</span>
-                                )}
-                                {clientsError && <span role="alert">{clientsError}</span>}
-                            </div>
-                            <div className={"form-group"}>
-                                <label>Project</label>
-                                <select name="projectNumber" required>
-                                    <option value={""}>Project-nr.</option>
-                                    <option value={"24245"}>24245</option>
-                                    <option value={"29534"}>29534</option>
-                                    <option value={"60432"}>60432</option>
-                                </select>
-                            </div>
-                            <div className={"form-group"}>
-                                <label>Case</label>
-                                <select name="caseNumber" required>
-                                    <option value={""}>Case-nr.</option>
-                                    <option value={"09754"}>09754</option>
-                                    <option value={"12982"}>12982</option>
-                                    <option value={"13256"}>13256</option>
-                                </select>
-                            </div>
+                                ))}
+                            </select>
+
+                            {clientsError && (
+                                <span role="alert">{clientsError}</span>
+                            )}
                         </div>
-                        <div className="dropdown-row">
-                            <div className={"form-group"}>
-                                <label>Date</label>
-                                <input
-                                    type={"date"}
-                                    name="date"
-                                    required
-                                    value={date}
-                                    onChange={(e) => setDate(e.target.value)}/>
-                                <label htmlFor="cost-type">Cost type</label>
-                                <select id="cost-type" name="costType" required>
-                                    <option value={""}>Select cost type</option>
-                                    <option value={"FAK"}>FAK</option>
-                                    <option value={"INT"}>INT</option>
-                                </select>
-                            </div>
-                            <div className={"form-group"}>
-                                <label>Start</label>
-                                <input
-                                    type={"time"}
-                                    name="startTime"
-                                    required
-                                    value={startTime}
-                                    onChange={(e) => setStartTime(e.target.value)}/>
-                            </div>
-                            <div className={"form-group"}>
-                                <label>End</label>
-                                <input
-                                    type={"time"}
-                                    name="endTime"
-                                    required
-                                    value={endTime}
-                                    onChange={(e) => setEndTime(e.target.value)}
-                                />
-                            </div>
-                            <div className={"form-group"}>
-                                <label>Work type</label>
-                                <select name="activity" required>
-                                    <option value={"Support"}>Support</option>
-                                </select>
-                            </div>
-                            <div className={"form-group"}>
-                                <label>Reminder</label>
-                                <select name="reminder" required>
-                                    <option value={""}>Set Reminder</option>
-                                    <option value={"1 week"}>1 week</option>
-                                    <option value={"2 weeks"}>2 weeks</option>
-                                    <option value={"3 weeks"}>3 weeks</option>
-                                </select>
-                            </div>
+
+                        <div className="form-group">
+                            <label>Project</label>
+                            <select
+                                name="projectNumber"
+                                value={projectNumber}
+                                onChange={event => setProjectNumber(event.target.value)}
+                                required
+                            >
+                                <option value="">Project-nr.</option>
+                                <option value="24245">24245</option>
+                                <option value="29534">29534</option>
+                                <option value="60432">60432</option>
+                            </select>
                         </div>
+
+                        <div className="form-group">
+                            <label>Case</label>
+                            <select
+                                name="caseNumber"
+                                value={caseNumber}
+                                onChange={event => setCaseNumber(event.target.value)}
+                                required
+                            >
+                                <option value="">Case-nr.</option>
+                                <option value="09754">09754</option>
+                                <option value="12982">12982</option>
+                                <option value="13256">13256</option>
+                            </select>
+                        </div>
+
                     </div>
-                    <div className={"surcharge"}>
-                        <h3>Surcharge</h3>
-                        <div className={"radio-options"}>
-                            <label>
-                                <input
-                                    type={"radio"}
-                                    name={"salarySupplement"}
-                                    value={"NOTHING"}
-                                    required
-                                />
-                                None
-                            </label>
-                            <label>
-                                <input
-                                    type={"radio"}
-                                    name={"salarySupplement"}
-                                    value={"AOK_1_1_5"}
-                                />AOK 1-1/2
-                            </label>
-                            <label>
-                                <input
-                                    type={"radio"}
-                                    name={"salarySupplement"}
-                                    value={"AOL_1_1"}
-                                />AOL 1-1
-                            </label>
-                            <label>
-                                <input
-                                    type={"radio"}
-                                    name={"salarySupplement"}
-                                    value={"AOL_1_1_5"}
-                                />AOL 1-1/2
-                            </label>
-                            <label>
-                                <input
-                                    type={"radio"}
-                                    name={"salarySupplement"}
-                                    value={"NORMAL_PRICE"}
-                                />Standard
-                            </label>
-                        </div>
-                    </div>
-                    <details className="mileage-allowance">
-                        <summary>Milage allowance</summary>
-                        <div className="dropdown-row">
-                            <div className="form-group">
-                                <label htmlFor="mileage-address-1">Address 1</label>
-                                <input id="mileage-address-1" name="address1" type="text" />
-                            </div>
-                            <div className="form-group">
-                                <label htmlFor="mileage-address-2">Address 2</label>
-                                <input id="mileage-address-2" name="address2" type="text" />
-                            </div>
-                            <div className="form-group">
-                                <label htmlFor="mileage-km">Km</label>
-                                <input id="mileage-km" name="distanceKm" type="number" min="0" step="0.1" />
-                            </div>
-                        </div>
-                    </details>
-                    <div className={"contact-person"}>
-                        <label htmlFor="contact-person">Contact person:
-                            <textarea
-                                id="contact-person"
-                                name="contactPerson"
-                                value={contactPerson}
-                                onChange={handleContactPersonChange}
+
+                    <div className="dropdown-row">
+
+                        <div className="form-group">
+                            <label>Date</label>
+                            <input
+                                type="date"
+                                name="date"
+                                value={date}
+                                onChange={event => setDate(event.target.value)}
                                 required
                             />
-                        </label>
+
+                            <label htmlFor="cost-type">Cost type</label>
+                            <select
+                                id="cost-type"
+                                name="costType"
+                                value={costType}
+                                onChange={event => setCostType(event.target.value)}
+                                required
+                            >
+                                <option value="FAK">FAK</option>
+                                <option value="INT">INT</option>
+                            </select>
+                        </div>
+
+                        <div className="form-group">
+                            <label>Start</label>
+                            <input
+                                type="time"
+                                name="startTime"
+                                value={startTime}
+                                onChange={event => setStartTime(event.target.value)}
+                                required
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label>End</label>
+                            <input
+                                type="time"
+                                name="endTime"
+                                value={endTime}
+                                onChange={event => setEndTime(event.target.value)}
+                                required
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label>Work type</label>
+                            <select
+                                name="activity"
+                                value={activity}
+                                onChange={event => setActivity(event.target.value)}
+                                required
+                            >
+                                <option value="">Select work type</option>
+                                <option value="Support">Support</option>
+                                <option value="Support">Project</option>
+                            </select>
+                        </div>
+
+                        <div className="form-group">
+                            <label>Reminder</label>
+                            <select
+                                name="reminder"
+                                value={reminder}
+                                onChange={event => setReminder(event.target.value)}
+                                required
+                            >
+                                <option value="">Set Reminder</option>
+                                <option value="1 week">1 week</option>
+                                <option value="2 weeks">2 weeks</option>
+                                <option value="3 weeks">3 weeks</option>
+                            </select>
+                        </div>
+
                     </div>
-                    <div className={"external-description"}>
-                        <label>External description:
-                            <textarea
-                                name="externText"
-                                value={mytxt}
-                                onChange={handleChange}/>
-                        </label>
+                </div>
+
+                <div className="surcharge">
+                    <h3>Surcharge</h3>
+
+                    <div className="radio-options">
+                        {[
+                            ['NOTHING', 'None'],
+                            ['AOK_1_1_5', 'AOK 1-1/2'],
+                            ['AOL_1_1', 'AOL 1-1'],
+                            ['AOL_1_1_5', 'AOL 1-1/2'],
+                            ['NORMAL_PRICE', 'Standard'],
+                        ].map(([value, label]) => (
+                            <label key={value}>
+                                <input
+                                    type="radio"
+                                    name="salarySupplement"
+                                    value={value}
+                                    checked={salarySupplement === value}
+                                    onChange={event => setSalarySupplement(event.target.value)}
+                                    required
+                                />
+                                {label}
+                            </label>
+                        ))}
                     </div>
-                    <div className={"internal-description"}>
-                        <label>Internal description:
-                            <textarea
-                                name="internText"
-                                value={myNewtxt}
-                                onChange={handleNewChange}/>
-                        </label>
+                </div>
+
+                <details className="mileage-allowance">
+                    <summary>Mileage allowance</summary>
+
+                    <div className="dropdown-row">
+
+                        <div className="form-group">
+                            <label htmlFor="mileage-address-1">Address 1</label>
+                            <input
+                                id="mileage-address-1"
+                                name="address1"
+                                type="text"
+                                value={address1}
+                                onChange={event => setAddress1(event.target.value)}
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="mileage-address-2">Address 2</label>
+                            <input
+                                id="mileage-address-2"
+                                name="address2"
+                                type="text"
+                                value={address2}
+                                onChange={event => setAddress2(event.target.value)}
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="mileage-km">Km</label>
+                            <input
+                                id="mileage-km"
+                                name="distanceKm"
+                                type="number"
+                                min="0"
+                                step="0.1"
+                                value={distanceKm}
+                                onChange={event => setDistanceKm(event.target.value)}
+                            />
+                        </div>
+
                     </div>
-                    <div className={"modal-footer"}>
-                        {submissionError && <p role="alert">{submissionError}</p>}
-                        <button className={"btn btn-submit"} type="submit" disabled={isSubmitting}>
-                            {isSubmitting ? "Submitting..." : "Submit"}
+                </details>
+
+                <div className="contact-person">
+                    <label htmlFor="contact-person">Contact person:</label>
+                    <textarea
+                        id="contact-person"
+                        name="contactPerson"
+                        value={contactPerson}
+                        onChange={event => setContactPerson(event.target.value)}
+                        required
+                    />
+                </div>
+
+                <div className="external-description">
+                    <label>External description:</label>
+                    <textarea
+                        name="externText"
+                        value={externText}
+                        onChange={event => setExternText(event.target.value)}
+                    />
+                </div>
+
+                <div className="internal-description">
+                    <label>Internal description:</label>
+                    <textarea
+                        name="internText"
+                        value={internText}
+                        onChange={event => setInternText(event.target.value)}
+                    />
+                </div>
+
+                <div className="modal-footer">
+
+                    {submissionError && (
+                        <p role="alert">{submissionError}</p>
+                    )}
+
+                    {isEditing && (
+                        <button
+                            className="btn"
+                            type="button"
+                            onClick={handleDelete}
+                            disabled={isSubmitting}
+                        >
+                            Delete
                         </button>
-                        <button className={"btn btn-cancel"} type="button" onClick={() => onCancel("Case was canceled")}>Cancel</button>
-                    </div>
-                </form>
-            </div>
-    );
-};
+                    )}
+
+                    <button
+                        className="btn btn-submit"
+                        type="submit"
+                        disabled={isSubmitting}
+                    >
+                        {isSubmitting
+                            ? 'Saving...'
+                            : isEditing
+                                ? 'Save changes'
+                                : 'Submit'}
+                    </button>
+
+                    <button
+                        className="btn btn-cancel"
+                        type="button"
+                        onClick={closeModal}
+                        disabled={isSubmitting}
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+    )
+}

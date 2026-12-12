@@ -1,27 +1,33 @@
+
 import { Fragment } from 'react'
 import { isSameDay, fmt, getWeekNumber } from './dateUtils'
 import './Calendar.css'
 
-
-// Creates an hour on the x-axis. (i + 6) means it starts at 6 and length as 12 means there are 12 hours total.
-const HOURS = Array.from({ length: 12 }, (_, i) => i + 6) // 06:00 to 19:00
-
-
-// weekStart: the Monday of the displayed week.
-const SLOT_HEIGHT_REM = 4
+const HOURS = Array.from({ length: 12 }, (_, i) => i + 6)
+const SLOT_HEIGHT = 4
 const FIRST_HOUR = HOURS[0]
 const LAST_HOUR = HOURS[HOURS.length - 1] + 1
 
+// Beregner hvor en tidsregistrering skal placeres i kalenderen
 function getEventPosition(registration, date) {
     const start = new Date(registration.start)
     const finish = new Date(registration.finish)
 
-    if (Number.isNaN(start.getTime()) || Number.isNaN(finish.getTime()) || finish <= start) {
+    if (
+        Number.isNaN(start.getTime()) ||
+        Number.isNaN(finish.getTime()) ||
+        finish <= start
+    ) {
         return null
     }
 
-    const dayStart = new Date(date.getFullYear(), date.getMonth(), date.getDate(), FIRST_HOUR)
-    const dayEnd = new Date(date.getFullYear(), date.getMonth(), date.getDate(), LAST_HOUR)
+    const dayStart = new Date(
+        date.getFullYear(), date.getMonth(), date.getDate(), FIRST_HOUR
+    )
+
+    const dayEnd = new Date(
+        date.getFullYear(), date.getMonth(), date.getDate(), LAST_HOUR
+    )
 
     if (start >= dayEnd || finish <= dayStart) {
         return null
@@ -29,78 +35,91 @@ function getEventPosition(registration, date) {
 
     const visibleStart = start < dayStart ? dayStart : start
     const visibleFinish = finish > dayEnd ? dayEnd : finish
-    const minutesFromDayStart = (visibleStart - dayStart) / 60000
-    const durationMinutes = (visibleFinish - visibleStart) / 60000
+
+    const minutesFromStart = (visibleStart - dayStart) / 60000
+    const duration = (visibleFinish - visibleStart) / 60000
 
     return {
-        row: Math.floor(minutesFromDayStart / 60),
-        topRem: (minutesFromDayStart % 60) / 60 * SLOT_HEIGHT_REM,
-        heightRem: durationMinutes / 60 * SLOT_HEIGHT_REM,
+        row: Math.floor(minutesFromStart / 60),
+        top: (minutesFromStart % 60) / 60 * SLOT_HEIGHT,
+        height: duration / 60 * SLOT_HEIGHT,
     }
 }
 
+// Formaterer start- og sluttidspunkt til klokkeslæt
 function formatTime(value) {
-    return new Intl.DateTimeFormat(undefined, {
+    return new Intl.DateTimeFormat('en-GB', {
         hour: '2-digit',
         minute: '2-digit',
     }).format(new Date(value))
 }
 
-function Calendar({ weekStart, registrations = [] }) {
-
-// 'days' is not a state.
-// It can be calculated from weekStart, so storing it separately would risk the two getting out of sync.
-    const days = Array.from(
-        { length: 7 },
-        (_, i) =>
-            new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + i)
+// Viser ugens dage og medarbejderens tidsregistreringer
+function Calendar({ weekStart, registrations = [], onRegistrationClick }) {
+    const days = Array.from({ length: 7 }, (_, i) =>
+        new Date(
+            weekStart.getFullYear(),
+            weekStart.getMonth(),
+            weekStart.getDate() + i
+        )
     )
-    const today = new Date() // Used for highlighting current day
 
+    const today = new Date()
 
     return (
         <div className="calendar">
             <div className="week-grid">
-                <div className="week-number">Week {getWeekNumber(weekStart)}</div> {/* corner above the time labels */}
-                {days.map((date) => (
+                <div className="week-number">
+                    Week {getWeekNumber(weekStart)}
+                </div>
+
+                {days.map(date => (
                     <div
                         key={date.toDateString()}
-                        className={['day-header', isSameDay(date, today) ? 'today' : ''].join(' ')}
+                        className={`day-header ${isSameDay(date, today) ? 'today' : ''}`}
                     >
                         <span>{fmt(date, { weekday: 'short' })}</span>
                         <strong>{date.getDate()}</strong>
                     </div>
-
                 ))}
 
-
-                {HOURS.map((hour) => (
+                {HOURS.map(hour => (
                     <Fragment key={hour}>
-                        <div className="time-label">{String(hour).padStart(2, '0')}:00</div>
-                        {days.map((date) => {
+                        <div className="time-label">
+                            {String(hour).padStart(2, '0')}:00
+                        </div>
+
+                        {days.map(date => {
                             const dayEvents = registrations
-                                .map((registration) => ({
+                                .map(registration => ({
                                     registration,
                                     position: getEventPosition(registration, date),
                                 }))
-                                .filter(({ position }) => position && position.row === hour - FIRST_HOUR)
+                                .filter(event =>
+                                    event.position &&
+                                    event.position.row === hour - FIRST_HOUR
+                                )
 
                             return (
                                 <div key={date.toDateString()} className="slot">
                                     {dayEvents.map(({ registration, position }, index) => (
                                         <div
-                                            key={registration.caseId ?? `${registration.start}-${index}`}
+                                            key={registration.caseID ?? `${registration.start}-${index}`}
                                             className="calendar-event"
                                             style={{
-                                                top: `${position.topRem}rem`,
-                                                height: `${position.heightRem}rem`,
+                                                top: `${position.top}rem`,
+                                                height: `${position.height}rem`,
                                             }}
-                                            title={`${registration.activity || 'Task'} (${formatTime(registration.start)}–${formatTime(registration.finish)})`}
+                                            onClick={() => onRegistrationClick(registration)}
+                                            title="Click to edit registration"
                                         >
-                                            <strong>{registration.activity || 'Task'}</strong>
-                                            <span>
-                                                {formatTime(registration.start)}–{formatTime(registration.finish)}
-                                            </span>
+                                            <strong>
+                                                {registration.clientInfo?.name || 'Internal'}
+                                            </strong>
+
+                                            <span>{registration.activity || 'Task'}</span>
+
+                                            <span>{formatTime(registration.start)}–{formatTime(registration.finish)}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -112,4 +131,5 @@ function Calendar({ weekStart, registrations = [] }) {
         </div>
     )
 }
+
 export default Calendar

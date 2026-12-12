@@ -1,127 +1,116 @@
-.calendar {
-    max-width: 100%;
-    margin: 0 0 2rem;
-    padding: 1.5rem 2rem;
-    box-sizing: border-box;
-    min-width: 550px;
 
-    background: #ffffff;
-    border: 1px solid #8884;
-    border-radius: 20px;
-
-
-}
-
-.calendarContainer{
+/* Kalenderens overordnede layout */
+.calendarContainer {
     display: flex;
     flex-direction: column;
     flex: 1;
+    min-width: 0;
     padding: 16px;
 }
 
-.week-header-wrap {
-    max-width: 100%;
-    margin: 2rem 0 0;
+.calendar {
+    width: 100%;
+    margin-bottom: 2rem;
+    padding: 1.5rem 2rem;
     box-sizing: border-box;
-    background: #bbffb9;
+    min-width: 550px;
+    background: #ffffff;
+    border: 1px solid #8884;
+    border-radius: 20px;
+}
+
+/* Overskriften med ugevalg og opret-knap */
+.week-header-wrap {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
+    margin: 2rem 0 0;
+    box-sizing: border-box;
 }
 
 .week-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 440px;
-    min-width: 250px;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    background: #e2beff;
+    gap: 1rem;
 }
 
-.date-display{
-    color: #ffffff;
+.date-display {
+    color: #333333;
     font-size: 22px;
-    align-items: center;
-
 }
 
-.week-controller{
+.week-controller {
     display: flex;
-    background: #a6c8ff;
+    gap: 4px;
 }
 
-.week-controller-buttons{
+.week-controller-buttons {
     margin: 2px;
+    padding: 6px 10px;
     font-size: 20px;
+    border: none;
     border-radius: 5px;
     background: #f0ecf1;
-    border: none;
     color: #0041b8;
-    padding: 6px 10px;
-    text-align: center;
-    display: inline-block;
-
     cursor: pointer;
 }
 
 .today-button {
-    width: auto;
-    padding: 0 26px;
+    padding: 6px 26px;
 }
 
-
+/* Kalenderens gitter med syv dage og klokkeslæt */
 .week-grid {
     display: grid;
-    grid-template-columns: 4rem repeat(7, 1fr);
+    grid-template-columns: 4rem repeat(7, minmax(0, 1fr));
     color: #000000;
-    background: #eb00ff;
 }
 
+/* Overskrifter med ugedage og datoer */
 .day-header {
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 0.5rem 0;
     border-bottom: 1px solid #8884;
-    background: #2ef3f3;
     font-size: 18px;
 }
+
 .day-header.today strong {
     text-decoration: underline;
     color: #98c0ff;
 }
 
+/* Kolonnen med klokkeslæt */
 .time-label {
-    font-size: 0.8rem;
-    text-align: right;
     padding-right: 0.5rem;
     border-right: 1px solid #8884;
-    background: #ffdeca;
-    color: #000000;
+    text-align: right;
     font-size: 18px;
+    color: #000000;
 }
 
+/* De enkelte felter i kalenderen */
 .slot {
     position: relative;
     height: 4rem;
     box-sizing: border-box;
     border-right: 1px solid #8884;
     border-bottom: 1px solid #8884;
-    background: #ffe4e4;
     overflow: visible;
 }
 
+/* Selve tidsregistreringerne */
 .calendar-event {
     position: absolute;
     z-index: 1;
     left: 2px;
     right: 2px;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
     padding: 2px 4px;
     box-sizing: border-box;
     border-radius: 4px;
@@ -130,4 +119,6 @@
     font-size: 0.75rem;
     line-height: 1.2;
 }
-
+.calendar-event {
+    cursor: pointer;
+}

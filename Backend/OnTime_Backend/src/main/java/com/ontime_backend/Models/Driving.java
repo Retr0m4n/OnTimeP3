@@ -28,10 +28,6 @@ public class Driving {
         return id;
     }
 
-    public double getDistance_km() {
-        return distanceKm;
-    }
-
     public String getAddress1() {
         return address1;
     }

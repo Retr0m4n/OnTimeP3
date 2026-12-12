@@ -1,84 +1,119 @@
+
 import { useEffect, useState } from 'react'
 import { getMonday } from './dateUtils'
 import WeekController from './WeekController'
 import Calendar from './Calendar'
 import Button from '../Button/Button.jsx'
+import { Modal } from '../Button/Modal'
 
-// useState is built in too.
-// weekStart: the Monday of the displayed week.
-// It lives here because both WeekController and Calendar need it.
+// Styrer kalenderen, data fra backend og den åbne formular
 function CalendarPage() {
     const [weekStart, setWeekStart] = useState(() => getMonday(new Date()))
     const [registrations, setRegistrations] = useState([])
-    const [registrationsLoading, setRegistrationsLoading] = useState(true)
-    const [registrationsError, setRegistrationsError] = useState('')
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
     const [refreshKey, setRefreshKey] = useState(0)
 
+    const [modalOpen, setModalOpen] = useState(false)
+    const [selectedRegistration, setSelectedRegistration] = useState(null)
+
+    // Henter medarbejderens tidsregistreringer fra backend
     useEffect(() => {
-        const controller = new AbortController()
-        let isActive = true
-
         async function loadRegistrations() {
-            setRegistrationsLoading(true)
-            setRegistrationsError('')
-
             try {
+                setLoading(true)
+                setError('')
+
                 const response = await fetch('/time-registrations/myRegistrations', {
                     credentials: 'include',
-                    signal: controller.signal,
                 })
 
                 if (!response.ok) {
-                    throw new Error(`Could not load calendar tasks (HTTP ${response.status}).`)
+                    throw new Error('Could not load registrations.')
                 }
 
                 const data = await response.json()
+
                 if (!Array.isArray(data)) {
-                    throw new Error('The server returned registrations in an unexpected format.')
+                    throw new Error('Unexpected data from server.')
                 }
 
-                if (isActive) {
-                    setRegistrations(data)
-                }
+                setRegistrations(data)
             } catch (error) {
-                if (isActive && !(error instanceof DOMException && error.name === 'AbortError')) {
-                    setRegistrationsError(
-                        error instanceof Error ? error.message : 'Could not load calendar tasks.'
-                    )
-                }
+                setError(error.message)
             } finally {
-                if (isActive) {
-                    setRegistrationsLoading(false)
-                }
+                setLoading(false)
             }
         }
 
         loadRegistrations()
-
-        return () => {
-            isActive = false
-            controller.abort()
-        }
     }, [refreshKey])
 
+    // Åbner formularen med eller uden en eksisterende registrering
+    function openModal(registration = null) {
+        setSelectedRegistration(registration)
+        setModalOpen(true)
+    }
 
-    const changeWeek = (delta) => {
-        setWeekStart(
-            new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + delta * 7)
+    // Lukker formularen
+    function closeModal() {
+        setModalOpen(false)
+        setSelectedRegistration(null)
+    }
+
+    // Opdaterer kalenderen efter en vellykket oprettelse eller redigering
+    function handleModalSubmit() {
+        closeModal()
+        setRefreshKey(key => key + 1)
+    }
+
+    // Skifter mellem kalenderens uger
+    function changeWeek(delta) {
+        setWeekStart(currentWeek =>
+            new Date(
+                currentWeek.getFullYear(),
+                currentWeek.getMonth(),
+                currentWeek.getDate() + delta * 7
+            )
         )
     }
-    const goToToday = () => setWeekStart(getMonday(new Date()))
+
+    // Går tilbage til den aktuelle uge
+    function goToToday() {
+        setWeekStart(getMonday(new Date()))
+    }
 
     return (
         <div className="calendarContainer">
             <div className="week-header-wrap">
-                <WeekController weekStart={weekStart} onChangeWeek={changeWeek} onToday={goToToday} />
-                <Button onTaskCreated={() => setRefreshKey((key) => key + 1)} />
+                <WeekController
+                    weekStart={weekStart}
+                    onChangeWeek={changeWeek}
+                    onToday={goToToday}
+                />
+
+                <Button onClick={() => openModal()} />
             </div>
-            {registrationsLoading && <p>Loading calendar tasks...</p>}
-            {registrationsError && <p role="alert">{registrationsError}</p>}
-            <Calendar weekStart={weekStart} registrations={registrations} />
+
+            {loading && <p>Loading calendar tasks...</p>}
+            {error && <p role="alert">{error}</p>}
+
+            <Calendar
+                weekStart={weekStart}
+                registrations={registrations}
+                onRegistrationClick={openModal}
+            />
+
+            {modalOpen && (
+                <Modal
+                    registration={selectedRegistration}
+                    onSubmit={handleModalSubmit}
+                    onCancel={closeModal}
+                    onClose={closeModal}
+                />
+            )}
         </div>
     )
 }
+
 export default CalendarPage

@@ -11,7 +11,9 @@ import com.ontime_backend.Repositories.ClientRepository;
 import com.ontime_backend.Repositories.EmployeeRepository;
 import com.ontime_backend.Repositories.TimeRegistrationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Duration;
 import java.util.List;
@@ -89,6 +91,11 @@ public class TimeRegistrationService {
                         registration.getTime(),
                         registration.getActivity(),
                         registration.getInternText(),
+                        registration.getExternText(),
+                        registration.getReminder(),
+                        registration.getContactPerson(),
+                        registration.getProjectNumber(),
+                        registration.getCaseNumber(),
                         registration.getCostType(),
                         registration.getSalarySupplement(),
 
@@ -111,6 +118,95 @@ public class TimeRegistrationService {
                                 )
                 ))
                 .toList();
+    }
+
+    public TimeRegistration updateRegistration(Long registrationId, TimeRegistration updated, Long employeeId) {
+
+        // Find den eksisterende tidsregistrering
+        TimeRegistration existing = registrationRepo.findById(registrationId)
+                .orElseThrow(() -> new RuntimeException("Registration not found"));
+
+        // Kontrollér at tidsregistreringen tilhører den indloggede medarbejder
+        if (existing.getEmployee().getEmployeeID() != employeeId) {
+            throw new RuntimeException("You cannot edit this registration");
+        }
+
+        // Opdatér almindelige felter
+        existing.setStart(updated.getStart());
+        existing.setFinish(updated.getFinish());
+        existing.setCostType(updated.getCostType());
+        existing.setSalarySupplement(updated.getSalarySupplement());
+        existing.setActivity(updated.getActivity());
+        existing.setInternText(updated.getInternText());
+        existing.setExternText(updated.getExternText());
+        existing.setReminder(updated.getReminder());
+        existing.setContactPerson(updated.getContactPerson());
+        existing.setProjectNumber(updated.getProjectNumber());
+        existing.setCaseNumber(updated.getCaseNumber());
+
+        // Beregn tiden igen ud fra start og finish
+        if (updated.getStart() == null || updated.getFinish() == null) {
+            throw new RuntimeException("Start and finish are required");
+        }
+
+        existing.setTime(
+                Duration.between(updated.getStart(), updated.getFinish())
+                        .toSeconds() / 3600.0
+        );
+
+        // Opdatér klienten
+        if (updated.getClientInfo() != null) {
+            Long clientId = updated.getClientInfo().getClientID();
+
+            Client client = clientRepo.findById(clientId)
+                    .orElseThrow(() -> new RuntimeException("Client not found"));
+
+            existing.setClientInfo(client);
+        } else {
+            existing.setClientInfo(null);
+        }
+
+        // Opdatér kørselsoplysningerne
+        if (updated.getDriving() != null) {
+
+            Driving driving = existing.getDriving();
+
+            // Opret Driving, hvis registreringen ikke allerede har en
+            if (driving == null) {
+                driving = new Driving();
+            }
+
+            driving.setAddress1(updated.getDriving().getAddress1());
+            driving.setAddress2(updated.getDriving().getAddress2());
+            driving.setDistanceKm(updated.getDriving().getDistanceKm());
+
+            existing.setDriving(driving);
+
+        } else {
+            // Fjern Driving, hvis brugeren har fjernet kørselsoplysningerne
+            existing.setDriving(null);
+        }
+
+        // Gem den opdaterede tidsregistrering
+        return registrationRepo.save(existing);
+    }
+
+    public void deleteRegistration(Long caseId, Long employeeId) {
+
+        // Find registreringen
+        TimeRegistration registration = registrationRepo.findById(caseId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(HttpStatus.NOT_FOUND,
+                                "Registration not found"));
+
+        // Kontrollér at registreringen tilhører medarbejderen
+        if (registration.getEmployee().getEmployeeID() != employeeId) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "You cannot delete this registration");
+        }
+
+        // Slet registreringen
+        registrationRepo.delete(registration);
     }
 
 }

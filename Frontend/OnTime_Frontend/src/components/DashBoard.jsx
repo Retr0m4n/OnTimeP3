@@ -16,6 +16,11 @@ const translationDashboard = {
     goToClient: 'Go To Client →',
     latestRegistration: 'Latest Registration',
     months: ['December', 'November', 'October'],
+    wedShort: 'Wed.',
+    thuShort: 'Thu.',
+    friShort: 'Fri.',
+    satShort: 'Sat.',
+    sunShort: 'Sun.',
   },
   da: {
     loggedHours: 'Registrerede timer',
@@ -28,6 +33,11 @@ const translationDashboard = {
     goToClient: 'Gå til klient →',
     latestRegistration: 'Seneste registrering',
     months: ['December', 'November', 'Oktober'],
+    wedShort: 'Ons.',
+    thuShort: 'Tors.',
+    friShort: 'Fre.',
+    satShort: 'Lør.',
+    sunShort: 'Søn.',
   },
 };
 
@@ -40,8 +50,64 @@ const MOCK_REPORT_ROWS = [
   { id: 6, client: 'Client Name', hours: 3 },
 ];
 
+// Finder mandagen i den aktuelle uge
+function getMonday(date) {
+  const monday = new Date(date);
+  const day = monday.getDay();
+
+  monday.setDate(monday.getDate() - (day === 0 ? 6 : day - 1));
+  monday.setHours(0, 0, 0, 0);
+
+  return monday;
+}
+
+// Beregner ugenummer
+function getWeekNumber(date) {
+  const monday = getMonday(date);
+  const thursday = new Date(monday);
+
+  thursday.setDate(thursday.getDate() + 3);
+
+  const firstThursday = new Date(thursday.getFullYear(), 0, 4);
+  const firstMonday = getMonday(firstThursday);
+
+  return 1 + Math.round((monday - firstMonday) / (7 * 24 * 60 * 60 * 1000));
+}
+
+// Formaterer klokkeslæt
+function formatTime(value) {
+  return new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(value));
+}
+
 const DashBoard = ({ language = 'en' }) => {
   const t = translationDashboard[language] || translationDashboard.en;
+
+
+  //henter registreringer via fetch
+  const [registrations, setRegistrations] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:8080/time-registrations/myRegistrations", {
+      credentials: 'include'
+    })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("Could not fetch registrations");
+          }
+          return response.json();
+        })
+        .then(data => {
+          setRegistrations(data);
+        })
+        .catch(error => {
+          console.error("Error fetching registrations:", error);
+        });
+  }, []);
+
+
 
   //variable clients til at hente klienter fra backend
   const [clients, setClients] = useState([]);
@@ -65,41 +131,62 @@ const DashBoard = ({ language = 'en' }) => {
       <div id="leftSection">
         <DashBoardBox title={t.loggedHours}>
 
-          <div className="subtitle">{t.week} 44</div>
-          {
-            <div className="scrollBox" style={{height: '65vh'}}>
+          <div className="subtitle">
+            {t.week} {getWeekNumber(new Date())}
+          </div>
 
-              <div className="entrySubList">
-                <p className="dayCounter">
-                  {t.monShort}
-                  <br/>
-                  00
-                </p>
-                <ul className="hoursList">
-                  <LoggedHoursEntry/>
-                  <LoggedHoursEntry/>
-                  <LoggedHoursEntry/>
-                  <LoggedHoursEntry/>
-                  <LoggedHoursEntry/>
-                </ul>
-              </div>
-              {
-                <div className="entrySubList">
-                  <p className="dayCounter">
-                    {t.tueShort}
-                    <br/>
-                    01
-                  </p>
-                  <ul className="hoursList">
-                    <LoggedHoursEntry/>
-                    <LoggedHoursEntry/>
-                    <LoggedHoursEntry/>
-                    <LoggedHoursEntry/>
-                    <LoggedHoursEntry/>
-                  </ul>
-                </div>
-              }
-            </div>}
+          <div className="scrollBox" style={{ height: '65vh' }}>
+
+            {Array.from({ length: 7 }, (_, index) => {
+              const monday = getMonday(new Date());
+
+              const currentDay = new Date(monday);
+              currentDay.setDate(monday.getDate() + index);
+
+              const dayLabels = [
+                t.monShort,
+                t.tueShort,
+                t.wedShort,
+                t.thuShort,
+                t.friShort,
+                t.satShort,
+                t.sunShort
+              ];
+
+              // Finder registreringerne for den aktuelle dag
+              const dayRegistrations = registrations
+                  .filter(registration => {
+                    const registrationDate = new Date(registration.start);
+
+                    return registrationDate.toDateString() === currentDay.toDateString();
+                  })
+                  .sort((a, b) => new Date(a.start) - new Date(b.start));
+
+              return (
+                  <div className="entrySubList" key={currentDay.toDateString()}>
+
+                    <p className="dayCounter">
+                      {dayLabels[index]}
+                      <br />
+                      {String(currentDay.getDate()).padStart(2, '0')}
+                    </p>
+
+                    <ul className="hoursList">
+                      {dayRegistrations.map(registration => (
+                          <LoggedHoursEntry
+                              key={registration.caseId}
+                              timeRange={`${formatTime(registration.start)}-${formatTime(registration.finish)}`}
+                              clientName={registration.clientInfo?.name || 'Internal'}
+                              projectLabel={`#${registration.projectNumber} - Case ${registration.caseNumber}`}
+                          />
+                      ))}
+                    </ul>
+
+                  </div>
+              );
+            })}
+
+          </div>
         </DashBoardBox>
       </div>
 

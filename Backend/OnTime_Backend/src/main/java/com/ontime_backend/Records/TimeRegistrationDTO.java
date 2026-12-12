@@ -6,13 +6,17 @@ import com.ontime_backend.Enums.SalarySupplement;
 import java.time.LocalDateTime;
 
 public record TimeRegistrationDTO(
-
         Long caseId,
         LocalDateTime start,
         LocalDateTime finish,
-        double time,
+        Double time,
         String activity,
         String internText,
+        String externText,
+        String reminder,
+        String contactPerson,
+        Integer projectNumber,
+        Integer caseNumber,
         CostType costType,
         SalarySupplement salarySupplement,
         ClientDTO clientInfo,

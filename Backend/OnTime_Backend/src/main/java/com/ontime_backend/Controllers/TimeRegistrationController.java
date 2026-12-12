@@ -52,4 +52,39 @@ public class TimeRegistrationController {
                 service.getRegistrationsByEmployee(employeeId)
         );
     }
+    //endpoint til redigering af registrering:
+    @PutMapping("/update/{caseID}")
+    public ResponseEntity<?> updateRegistration(@PathVariable Long caseID, @RequestBody TimeRegistration registration, HttpSession session) {
+
+        // Kontrollerer om medarbejderen er logget ind
+        Long employeeId = (Long) session.getAttribute("employeeId");
+
+        if (employeeId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("You must be logged in");
+        }
+
+        TimeRegistration updated =
+                service.updateRegistration(caseID, registration, employeeId);
+
+        return ResponseEntity.ok(updated);
+    }
+
+    @DeleteMapping("/delete/{caseId}")
+    public ResponseEntity<Void> deleteRegistration(
+            @PathVariable Long caseId,
+            HttpSession session) {
+
+        // Hent den indloggede medarbejder
+        Long employeeId = (Long) session.getAttribute("employeeId");
+
+        if (employeeId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        // Send sletteanmodningen videre til servicen
+        service.deleteRegistration(caseId, employeeId);
+
+        return ResponseEntity.noContent().build();
+    }
 }

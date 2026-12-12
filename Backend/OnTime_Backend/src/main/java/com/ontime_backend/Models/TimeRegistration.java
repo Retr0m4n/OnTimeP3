@@ -44,7 +44,7 @@ public class TimeRegistration {
     private Client clientInfo;
 
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "driving_id", unique = true)
     private Driving driving;
 
