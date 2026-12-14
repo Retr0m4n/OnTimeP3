@@ -52,4 +52,11 @@ public class EmployeeController {
 
 
     }
+    //funktion til at logge ud, som sletter session og cookie i browseren
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(HttpSession session) {
+        session.invalidate(); // Afslutter den aktuelle session
+        return ResponseEntity.ok("Logout successful");
+    }
+
 }

@@ -35,19 +35,37 @@ function App() {
   if (activePage === 'LoginPage') {
     return <LoginPage onLoginSuccess={() => setActivePage('Dashboard')} />;
   }
+  //funktion til at slette session i backend, når man logger ud_
+  async function handleLogout() {
+    try {
+      // Bed backend om at afslutte sessionen.
+      await fetch('http://localhost:8080/employee/logout', {
+        method: 'POST',
+        credentials: 'include',
+      });
+    } catch (error) {
+      // Hvis serveren ikke kan nås, viser vi stadig login-siden.
+      console.error('Kunne ikke kontakte serveren under log ud:', error);
+    }
+
+    // Vis login-siden igen.
+    setActivePage('LoginPage');
+  }
+
 
   return (
     <div className="App">
       <Navbar
         activePage={activePage}
         onSelectPage={setActivePage}
+        onLogout={handleLogout}
         language={language}
       />
       <main className="main-content">
-          <TopTitle PageTitle={activePage} language={language} />
+        <TopTitle PageTitle={activePage} language={language} />
         {activePage === 'Dashboard' && <DashBoard language={language} />}
-          {activePage === 'Calender' && <CalendarPage />}
-          {activePage === 'Clients' && <ClientTab />}
+        {activePage === 'Calender' && <CalendarPage />}
+        {activePage === 'Clients' && <ClientTab />}
         {activePage === 'Settings' && (
           <Settings
             theme={theme}
@@ -58,7 +76,7 @@ function App() {
         )}
       </main>
     </div>
-  )
+  );
 }
 
 export default App;

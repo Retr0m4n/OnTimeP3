@@ -399,7 +399,7 @@ export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
                             >
                                 <option value="">Select work type</option>
                                 <option value="Support">Support</option>
-                                <option value="Support">Project</option>
+                                <option value="Project">Project</option>
                             </select>
                         </div>
 
