@@ -5,7 +5,7 @@ export const NavBarData = [
     icon: "/icons/home.svg",
   },
   {
-    id: "Calender",
+    id: "Calendar",
     label: { en: "Calendar", da: "Kalender" },
     icon: "/icons/calender.svg",
   },
