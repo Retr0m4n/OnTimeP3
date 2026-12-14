@@ -2,6 +2,7 @@ package com.ontime_backend.Models;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Entity
@@ -14,6 +15,7 @@ public class Client {
     private String clientName;
     private String address;
     private String contactInformation;
+    private LocalDate reminder;
 
     @OneToMany(mappedBy = "clientInfo")
     private List<TimeRegistration> registrations;
@@ -51,5 +53,13 @@ public class Client {
 
     public void setContactInformation(String contactInformation) {
         this.contactInformation = contactInformation;
+    }
+
+    public LocalDate getReminder() {
+        return reminder;
+    }
+
+    public void setReminder(LocalDate reminder) {
+        this.reminder = reminder;
     }
 }

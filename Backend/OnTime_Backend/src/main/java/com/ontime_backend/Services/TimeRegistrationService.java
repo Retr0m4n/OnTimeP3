@@ -48,6 +48,11 @@ public class TimeRegistrationService {
                     .orElseThrow(() ->
                             new RuntimeException("Client not found"));
 
+            if (registration.getClientInfo().getReminder() != null) {
+                client.setReminder(registration.getClientInfo().getReminder());
+                clientRepo.save(client);
+            }
+
             registration.setClientInfo(client);
 
         } else {
@@ -89,13 +94,11 @@ public class TimeRegistrationService {
                         registration.getStart(),
                         registration.getFinish(),
                         registration.getTime(),
-                        registration.getActivity(),
                         registration.getInternText(),
                         registration.getExternText(),
-                        registration.getReminder(),
                         registration.getContactPerson(),
                         registration.getProjectNumber(),
-                        registration.getCaseNumber(),
+                        registration.getCaseName(),
                         registration.getCostType(),
                         registration.getSalarySupplement(),
 
@@ -105,7 +108,8 @@ public class TimeRegistrationService {
                                         registration.getClientInfo().getClientID(),
                                         registration.getClientInfo().getName(),
                                         registration.getClientInfo().getAddress(),
-                                        registration.getClientInfo().getContactInformation()
+                                        registration.getClientInfo().getContactInformation(),
+                                        registration.getClientInfo().getReminder()
                                 ),
 
                         // Driving: if null = returns null else new DrivinDTO
@@ -136,13 +140,11 @@ public class TimeRegistrationService {
         existing.setFinish(updated.getFinish());
         existing.setCostType(updated.getCostType());
         existing.setSalarySupplement(updated.getSalarySupplement());
-        existing.setActivity(updated.getActivity());
         existing.setInternText(updated.getInternText());
         existing.setExternText(updated.getExternText());
-        existing.setReminder(updated.getReminder());
         existing.setContactPerson(updated.getContactPerson());
         existing.setProjectNumber(updated.getProjectNumber());
-        existing.setCaseNumber(updated.getCaseNumber());
+        existing.setCaseName(updated.getCaseName());
 
         // Beregn tiden igen ud fra start og finish
         if (updated.getStart() == null || updated.getFinish() == null) {
@@ -160,6 +162,11 @@ public class TimeRegistrationService {
 
             Client client = clientRepo.findById(clientId)
                     .orElseThrow(() -> new RuntimeException("Client not found"));
+
+            if (updated.getClientInfo().getReminder() != null) {
+                client.setReminder(updated.getClientInfo().getReminder());
+                clientRepo.save(client);
+            }
 
             existing.setClientInfo(client);
         } else {

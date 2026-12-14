@@ -15,6 +15,7 @@ const translationDashboard = {
     hours: 'Hours',
     goToClient: 'Go To Client →',
     latestRegistration: 'Latest Registration',
+    noRegistration: 'No registrations',
     months: ['December', 'November', 'October'],
     wedShort: 'Wed.',
     thuShort: 'Thu.',
@@ -32,6 +33,7 @@ const translationDashboard = {
     hours: 'Timer',
     goToClient: 'Gå til klient →',
     latestRegistration: 'Seneste registrering',
+    noRegistration: 'Ingen registreringer',
     months: ['December', 'November', 'Oktober'],
     wedShort: 'Ons.',
     thuShort: 'Tors.',
@@ -82,6 +84,18 @@ function formatTime(value) {
   }).format(new Date(value));
 }
 
+function getDaysUntilReminder(reminder) {
+  if (!reminder) return Number.POSITIVE_INFINITY;
+
+  const reminderDate = new Date(`${reminder}T00:00:00`);
+  if (Number.isNaN(reminderDate.getTime())) return Number.POSITIVE_INFINITY;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  return Math.ceil((reminderDate - today) / (1000 * 60 * 60 * 24));
+}
+
 const DashBoard = ({ language = 'en' }) => {
   const t = translationDashboard[language] || translationDashboard.en;
 
@@ -111,6 +125,9 @@ const DashBoard = ({ language = 'en' }) => {
 
   //variable clients til at hente klienter fra backend
   const [clients, setClients] = useState([]);
+  const sortedClients = [...clients].sort(
+      (a, b) => getDaysUntilReminder(a.reminder) - getDaysUntilReminder(b.reminder)
+  );
 
   //benytter useEffect for at hente info fra backend via fetch
   useEffect(() => {
@@ -177,7 +194,7 @@ const DashBoard = ({ language = 'en' }) => {
                               key={registration.caseId}
                               timeRange={`${formatTime(registration.start)}-${formatTime(registration.finish)}`}
                               clientName={registration.clientInfo?.name || 'Internal'}
-                              projectLabel={`#${registration.projectNumber} - Case ${registration.caseNumber}`}
+                              projectLabel={`#${registration.projectNumber} - Case ${registration.case}`}
                           />
                       ))}
                     </ul>
@@ -194,14 +211,26 @@ const DashBoard = ({ language = 'en' }) => {
         <DashBoardBox title={t.clients}>
 
             <div className="scrollBox" style={{height: '24vh'}}>
-              {clients.map(client => (
-                  <ClientEntry
-                      key={client.clientID}
-                      client={client}
-                      goToLabel={t.goToClient}
-                      latestLabel={t.latestRegistration}
-                  />
-              ))}
+              {sortedClients.map(client => {
+                const latestRegistration = registrations
+                    .filter(registration =>
+                      Number(registration.clientInfo?.clientID) === Number(client.clientID)
+                    )
+                    .sort((a, b) => new Date(b.start) - new Date(a.start))[0]
+
+                return (
+                    <ClientEntry
+                        key={client.clientID}
+                        client={client}
+                        goToLabel={t.goToClient}
+                        latestLabel={t.latestRegistration}
+                        latestRegistration={latestRegistration}
+                        followUpReminder={client.reminder}
+                        noRegistrationLabel={t.noRegistration}
+                        language={language}
+                    />
+                )
+              })}
             </div>
 
         </DashBoardBox>

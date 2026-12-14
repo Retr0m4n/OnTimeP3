@@ -19,6 +19,15 @@ function getCurrentTime() {
     return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
 }
 
+const casesByProject = {
+    '1000': ['Support'],
+    '2000': ['Microsoft 365', 'Linux', 'Microsoft Azure'],
+    '3000': ['HP', 'Webshop', 'Ergonomi'],
+    '4000': ['Microsoft Teams', 'Telefoniløsninger', 'Virtuel Desktop'],
+    '5000': ['Intranet', 'Kvalitetsstyring', 'HRM-Løsning'],
+    '6000': ['NIS2', 'Automation', 'Sikkerhedstjek'],
+}
+
 // Formular til både oprettelse og redigering af tidsregistreringer
 export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
 
@@ -46,20 +55,16 @@ export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
         String(registration?.projectNumber ?? '')
     )
 
-    const [caseNumber, setCaseNumber] = useState(
-        String(registration?.caseNumber ?? '')
+    const [caseName, setCaseName] = useState(
+        String(registration?.case ?? '')
     )
 
     const [costType, setCostType] = useState(
         registration?.costType || "FAK"
     )
 
-    const [activity, setActivity] = useState(
-        registration?.activity || ''
-    )
-
     const [reminder, setReminder] = useState(
-        registration?.reminder || ''
+        registration?.clientInfo?.reminder || ''
     )
 
     const [salarySupplement, setSalarySupplement] = useState(
@@ -155,16 +160,17 @@ export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
             finish: `${date}T${endTime}:00`,
             costType,
             salarySupplement,
-            activity,
             internText,
             externText,
-            reminder,
             projectNumber: Number(projectNumber),
-            caseNumber: Number(caseNumber),
+            case: caseName,
             contactPerson,
 
             clientInfo: clientID
-                ? { clientID: Number(clientID) }
+                ? {
+                    clientID: Number(clientID),
+                    reminder: reminder || null,
+                }
                 : null,
 
             driving: hasDrivingDetails
@@ -315,28 +321,36 @@ export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
                             <select
                                 name="projectNumber"
                                 value={projectNumber}
-                                onChange={event => setProjectNumber(event.target.value)}
+                                onChange={event => {
+                                    setProjectNumber(event.target.value)
+                                    setCaseName('')
+                                }}
                                 required
                             >
                                 <option value="">Project-nr.</option>
-                                <option value="24245">24245</option>
-                                <option value="29534">29534</option>
-                                <option value="60432">60432</option>
+                                <option value="1000">1000 - Support</option>
+                                <option value="2000">2000 - Outsourcing</option>
+                                <option value="3000">3000 - Hardware</option>
+                                <option value="4000">4000 - Kommunikation</option>
+                                <option value="5000">5000 - Sharepoint</option>
+                                <option value="6000">6000 - IT Advisory</option>
                             </select>
                         </div>
 
                         <div className="form-group">
                             <label>Case</label>
                             <select
-                                name="caseNumber"
-                                value={caseNumber}
-                                onChange={event => setCaseNumber(event.target.value)}
+                                name="case"
+                                value={caseName}
+                                onChange={event => setCaseName(event.target.value)}
                                 required
                             >
-                                <option value="">Case-nr.</option>
-                                <option value="09754">09754</option>
-                                <option value="12982">12982</option>
-                                <option value="13256">13256</option>
+                                <option value="">Select case</option>
+                                {(casesByProject[projectNumber] || []).map(caseName => (
+                                    <option key={caseName} value={caseName}>
+                                        {caseName}
+                                    </option>
+                                ))}
                             </select>
                         </div>
 
@@ -364,6 +378,8 @@ export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
                             >
                                 <option value="FAK">FAK</option>
                                 <option value="INT">INT</option>
+                                <option value="UB">UB</option>
+                                <option value="VAGT">VAGT</option>
                             </select>
                         </div>
 
@@ -390,32 +406,13 @@ export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
                         </div>
 
                         <div className="form-group">
-                            <label>Work type</label>
-                            <select
-                                name="activity"
-                                value={activity}
-                                onChange={event => setActivity(event.target.value)}
-                                required
-                            >
-                                <option value="">Select work type</option>
-                                <option value="Support">Support</option>
-                                <option value="Project">Project</option>
-                            </select>
-                        </div>
-
-                        <div className="form-group">
                             <label>Reminder</label>
-                            <select
+                            <input
+                                type="date"
                                 name="reminder"
                                 value={reminder}
                                 onChange={event => setReminder(event.target.value)}
-                                required
-                            >
-                                <option value="">Set Reminder</option>
-                                <option value="1 week">1 week</option>
-                                <option value="2 weeks">2 weeks</option>
-                                <option value="3 weeks">3 weeks</option>
-                            </select>
+                            />
                         </div>
 
                     </div>

@@ -117,7 +117,9 @@ function Calendar({ weekStart, registrations = [], onRegistrationClick }) {
                                                 {registration.clientInfo?.name || 'Internal'}
                                             </strong>
 
-                                            <span>{registration.activity || 'Task'}</span>
+                                            <span>Project {registration.projectNumber}</span>
+
+                                            <span>Case {registration.case}</span>
 
                                             <span>{formatTime(registration.start)}–{formatTime(registration.finish)}</span>
                                         </div>

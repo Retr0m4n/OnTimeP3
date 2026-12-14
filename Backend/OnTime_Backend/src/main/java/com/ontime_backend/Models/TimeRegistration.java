@@ -3,6 +3,7 @@ package com.ontime_backend.Models;
 
 import com.ontime_backend.Enums.CostType;
 import com.ontime_backend.Enums.SalarySupplement;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -27,12 +28,12 @@ public class TimeRegistration {
     @Enumerated(EnumType.STRING)
     private SalarySupplement salarySupplement;
 
-    private String activity;
     private String internText;
     private String externText;
-    private String reminder;
     private int projectNumber;
-    private int caseNumber;
+    @Column(name = "case_name")
+    @JsonProperty("case")
+    private String caseName;
 
     @ManyToOne
     @JoinColumn(name = "employee_id", nullable = false)
@@ -112,14 +113,6 @@ public class TimeRegistration {
         this.salarySupplement = salarySupplement;
     }
 
-    public String getActivity() {
-        return activity;
-    }
-
-    public void setActivity(String activity) {
-        this.activity = activity;
-    }
-
     public String getInternText() {
         return internText;
     }
@@ -148,14 +141,6 @@ public class TimeRegistration {
         return externText;
     }
 
-    public void setReminder(String reminder) {
-        this.reminder = reminder;
-    }
-
-    public String getReminder() {
-        return reminder;
-    }
-
     public void setProjectNumber(int projectNumber) {
         this.projectNumber = projectNumber;
     }
@@ -164,11 +149,11 @@ public class TimeRegistration {
         return projectNumber;
     }
 
-    public void setCaseNumber(int caseNumber) {
-        this.caseNumber = caseNumber;
+    public void setCaseName(String caseName) {
+        this.caseName = caseName;
     }
 
-    public int getCaseNumber() {
-        return caseNumber;
+    public String getCaseName() {
+        return caseName;
     }
 }
