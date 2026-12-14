@@ -1,0 +1,67 @@
+package com.ontime_backend.Services;
+
+import com.ontime_backend.Models.Employee;
+import com.ontime_backend.Repositories.EmployeeRepository;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class EmployeeServiceTest {
+
+    @Mock
+    private EmployeeRepository repo;
+
+    @InjectMocks
+    private EmployeeService service;
+
+    @Test
+    void registerHashesPassword() {
+        when(repo.save(any(Employee.class))).thenAnswer(inv -> inv.getArgument(0));
+        Employee employee = new Employee();
+        employee.setPassword("secret");
+
+        Employee saved = service.register(employee);
+
+        assertThat(saved.getPassword()).isNotEqualTo("secret").startsWith("$2");
+    }
+
+    @Test
+    void loginSucceedsWithCorrectPassword() {
+        Employee stored = registered("anna", "secret");
+        when(repo.findByUsername("anna")).thenReturn(Optional.of(stored));
+
+        assertThat(service.login("anna", "secret")).contains(stored);
+    }
+
+    @Test
+    void loginFailsWithWrongPassword() {
+        Employee stored = registered("anna", "secret");
+        when(repo.findByUsername("anna")).thenReturn(Optional.of(stored));
+
+        assertThat(service.login("anna", "wrong")).isEmpty();
+    }
+
+    @Test
+    void loginFailsForUnknownUser() {
+        when(repo.findByUsername("nobody")).thenReturn(Optional.empty());
+
+        assertThat(service.login("nobody", "secret")).isEmpty();
+    }
+
+    private Employee registered(String username, String password) {
+        when(repo.save(any(Employee.class))).thenAnswer(inv -> inv.getArgument(0));
+        Employee employee = new Employee();
+        employee.setUsername(username);
+        employee.setPassword(password);
+        return service.register(employee);
+    }
+}

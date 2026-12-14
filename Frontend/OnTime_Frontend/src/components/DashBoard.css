@@ -1,0 +1,65 @@
+.mainContainer {
+  display: flex;
+  flex:1;
+  gap: 12px;
+  min-height: 100%;
+  font-family: "Jura", sans-serif;
+}
+
+.dashBoard {
+  padding: 20px;
+  display: flex;
+}
+
+.mainContainer #leftSection,
+.mainContainer #rightSection {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mainContainer #leftSection {
+  flex: 1.1;
+}
+
+.mainContainer #rightSection {
+  flex: 0.9;
+}
+
+/* Give each dashboard column the full available width on smaller screens. */
+@media (max-width: 900px) {
+  .mainContainer {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .mainContainer #leftSection,
+  .mainContainer #rightSection {
+    width: 100%;
+    flex: none;
+  }
+}
+
+.scrollBox {
+  padding: 0;
+  margin: 0;
+
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  min-height: 0;
+}
+
+.scrollBox > *{
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: 0%;
+}
+
+
+/*@media (max-width: 900px) {*/
+/*  .mainContainer {*/
+/*    flex-direction: column;*/
+/*  }*/
+/*}*/

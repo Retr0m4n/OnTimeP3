@@ -1,0 +1,62 @@
+@font-face {
+  font-display: swap;
+  font-family: 'Jura';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../Jura.ttf') format('truetype');
+}
+
+.App{
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  font-family: 'Jura';
+}
+
+.leftSection{
+  flex: 15.625%;
+  height: 100%;
+}
+
+.rightSection{
+  flex: 84.375%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f5f6f8;
+  color: #1f2937;
+  /* npm install @fontsource-variable/jura */
+  font-family: 'Jura', sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.PageContent {
+  margin-left: 200px;
+  padding-top: 100px;
+  box-sizing: border-box;
+}
+
+
+.main-content {
+  display: flex;
+  flex: 1;
+  margin-left: 200px;
+  padding-top: 100px;
+  box-sizing: border-box;;
+}
+
+[data-theme="dark"] body {
+  background-color: #141414;
+  color: #f3f4f6;
+}
+
+[data-theme="dark"] .App,
+[data-theme="dark"] .main-content {
+  background-color: #141414;
+  color: #f3f4f6;
+}

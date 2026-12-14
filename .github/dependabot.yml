@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /Backend/OnTime_Backend
+    schedule: { interval: weekly }
+  - package-ecosystem: npm
+    directory: /Frontend/OnTime_Frontend
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
