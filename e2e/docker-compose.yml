@@ -1,0 +1,79 @@
+# E2E stack for OnTime:  Postgres  <-  Spring Boot backend  <-  Vite (React) frontend
+#
+# Repo layout (override with BACKEND_DIR / FRONTEND_DIR):
+#   Backend/OnTime_Backend/    Maven project (pom.xml + src/)
+#   Frontend/OnTime_Frontend/  Vite project (package.json, vite.config.js, src/)
+#   e2e/                       <- this folder
+#
+# Host ports: 5174 (frontend), 8080 (backend), 5433 (postgres).
+# 5174 and 8080 are fixed: the frontend hardcodes http://localhost:8080 and the
+# backend's CORS only allows http://localhost:5174. Stop local dev servers first.
+# Postgres uses 5433 so it does not clash with a Postgres already on 5432.
+
+name: ontime-e2e
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: OnTime
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${E2E_DB_PASSWORD:-ontime_e2e}
+    ports:
+      - "${E2E_DB_PORT:-5433}:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d OnTime"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build:
+      context: ${BACKEND_DIR:-../Backend/OnTime_Backend}
+      dockerfile_inline: |
+        FROM eclipse-temurin:27-jdk AS build
+        WORKDIR /src
+        COPY mvnw pom.xml ./
+        COPY .mvn .mvn
+        RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline
+        COPY src ./src
+        RUN ./mvnw -B -q package -DskipTests
+        FROM eclipse-temurin:27-jdk
+        COPY --from=build /src/target/*.jar /app.jar
+        ENTRYPOINT ["java", "-jar", "/app.jar"]
+    environment:
+      # Overrides application.properties (which points at localhost:5432).
+      # The Flyway V1 migration does not match the current entities yet (it lacks
+      # extern_text, reminder, project_number, case_number and uses different id
+      # column names), so for e2e Hibernate builds the schema from the entities.
+      # Remove these two overrides once the migrations catch up with the entities.
+      SPRING_FLYWAY_ENABLED: "false"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/OnTime
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${E2E_DB_PASSWORD:-ontime_e2e}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ${FRONTEND_DIR:-../Frontend/OnTime_Frontend}
+      dockerfile_inline: |
+        FROM node:22
+        WORKDIR /app
+        COPY . .
+        RUN rm -rf node_modules && (npm ci || npm install)
+        CMD ["npx", "vite", "--config", "vite.e2e.config.mjs"]
+    environment:
+      BACKEND_URL: http://backend:8080
+    volumes:
+      - ./vite.e2e.config.mjs:/app/vite.e2e.config.mjs:ro
+    ports:
+      - "5174:5174"
+    depends_on:
+      - backend

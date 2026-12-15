@@ -11,10 +11,6 @@ function WeekController({ weekStart, onChangeWeek, onToday }) {
 
   return (
     <header className="week-header">
-      <h2 className="date-display">
-        {fmt(weekStart, { day: 'numeric', month: 'short' })} –{' '}
-        {fmt(weekEnd, { day: 'numeric', month: 'short', year: 'numeric' })}
-      </h2>
       <div className="week-controller">
         <button
           className="week-controller-buttons"
@@ -35,6 +31,10 @@ function WeekController({ weekStart, onChangeWeek, onToday }) {
           {'>'}
         </button>
       </div>
+        <h2 className="date-display">
+            {fmt(weekStart, { day: 'numeric', month: 'short' })} –{' '}
+            {fmt(weekEnd, { day: 'numeric', month: 'short', year: 'numeric' })}
+        </h2>
     </header>
   );
 }

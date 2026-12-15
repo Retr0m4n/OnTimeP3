@@ -1,0 +1,17 @@
+{
+  "name": "ontime-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "stack:up": "docker compose up -d --build",
+    "stack:down": "docker compose down -v"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "pg": "^8.13.0"
+  }
+}
