@@ -4,8 +4,8 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    min-width: 0;
     padding: 16px;
+    overflow-x: hidden;
 }
 
 .calendar {
@@ -115,28 +115,28 @@
     padding: 2px 4px;
     box-sizing: border-box;
     border-radius: 4px;
-    color: #000000;
+    color: #222222;
     font-size: 0.75rem;
     line-height: 1.2;
 }
 .calendar-event[data-project="0000"] { /* Internal */
-    background: #c1d1d4;
+    background: #C8D6D9;
 }
 .calendar-event[data-project="1000"] { /* Support */
-    background: #fbbd8f;
+    background: #F2C9A8;
 }
 .calendar-event[data-project="2000"] { /* Outsourcing */
-    background: #96d7be;
+    background: #ACD8C5;
 }
 .calendar-event[data-project="3000"] { /* Hardware */
-    background: #e2d3e1;
+    background: #D8C9DC;
 }
 .calendar-event[data-project="4000"] { /* Communication */
-    background: #ebcdbe;
+    background: #E8C5B9;
 }
 .calendar-event[data-project="5000"] { /* Sharepoint */
-    background: #a8c1e7;
+    background: #B7C9E4;
 }
 .calendar-event[data-project="6000"] { /* IT Advisory */
-    background: #fae9b6;
+    background: #E9DDAF;
 }

@@ -265,21 +265,19 @@ export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
         >
             <form className="modal" onSubmit={handleSubmit}>
 
-                <div className="form-group">
                     <div className="modal-header">
+                        <h3>{isEditing ? 'Edit registration' : 'New registration'}</h3>
+
                         <button
                             type="button"
                             className="modal-close"
                             onClick={closeModal}
+                            aria-label="Close" /* NEW */
                         >
                             &times;
                         </button>
                     </div>
 
-                    <div className="modal-title">
-                        <h3>{isEditing ? 'Edit task' : 'Create task'}</h3>
-                    </div>
-                </div>
 
                 <div className="modal-content">
 
@@ -294,6 +292,7 @@ export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
                                 value={clientID}
                                 onChange={event => setClientID(event.target.value)}
                                 disabled={clientsLoading}
+                                required
                             >
                                 <option value="">
                                     {clientsLoading
@@ -522,16 +521,6 @@ export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
                         <p role="alert">{submissionError}</p>
                     )}
 
-                    {isEditing && (
-                        <button
-                            className="btn"
-                            type="button"
-                            onClick={handleDelete}
-                            disabled={isSubmitting}
-                        >
-                            Delete
-                        </button>
-                    )}
 
                     <button
                         className="btn btn-submit"
@@ -554,6 +543,16 @@ export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
                         Cancel
                     </button>
 
+                    {isEditing && (
+                        <button
+                            className="btn"
+                            type="button"
+                            onClick={handleDelete}
+                            disabled={isSubmitting}
+                        >
+                            Delete
+                        </button>
+                    )}
                 </div>
 
             </form>

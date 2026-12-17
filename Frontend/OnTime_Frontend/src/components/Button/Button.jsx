@@ -9,7 +9,7 @@ function Button({ onClick }) {
                 className="modal-btn modal-btn-open"
                 onClick={onClick}
             >
-                Create
+                + Log Time
             </button>
         </div>
     )
