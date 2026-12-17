@@ -106,6 +106,7 @@ function Calendar({ weekStart, registrations = [], onRegistrationClick }) {
                                         <div
                                             key={registration.caseID ?? `${registration.start}-${index}`}
                                             className="calendar-event"
+                                            data-project={registration.projectNumber}
                                             style={{
                                                 top: `${position.top}rem`,
                                                 height: `${position.height}rem`,
@@ -117,9 +118,9 @@ function Calendar({ weekStart, registrations = [], onRegistrationClick }) {
                                                 {registration.clientInfo?.name || 'Internal'}
                                             </strong>
 
-                                            <span>Project {registration.projectNumber}</span>
+                                            <span>Project: {registration.projectNumber}</span>
 
-                                            <span>Case {registration.case}</span>
+                                            <span>Case: {registration.case}</span>
 
                                             <span>{formatTime(registration.start)}–{formatTime(registration.finish)}</span>
                                         </div>
