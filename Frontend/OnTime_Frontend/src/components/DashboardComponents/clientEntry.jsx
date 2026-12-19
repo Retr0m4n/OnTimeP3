@@ -27,9 +27,14 @@ const ClientEntry = ({
     const reminderDate = followUpReminder
         ? new Date(`${followUpReminder}T00:00:00`)
         : null
-    const followUpTitle = reminderDate && !Number.isNaN(reminderDate.getTime())
-        ? `Your next customer follow-up is scheduled for: ${new Intl.DateTimeFormat(language === 'da' ? 'da-DK' : 'en-GB').format(reminderDate)}`
-        : undefined
+    const dateFormatter = new Intl.DateTimeFormat(language === 'da' ? 'da-DK' : 'en-GB')
+
+    const reminderDateText = reminderDate && !Number.isNaN(reminderDate.getTime())
+        ? dateFormatter.format(reminderDate)
+        : '-'
+    const reminderLabel = language === 'da' ? 'Næste påmindelse' : 'Next reminder'
+
+    const latestTitle = `${latestLabel}: ${latestRegistrationDate}`
 
     const today = new Date()
     today.setHours(0, 0, 0, 0)
@@ -48,7 +53,6 @@ const ClientEntry = ({
     return (
         <div
             className="clientEntry"
-            title={followUpTitle}
             onClick={() => {
                 if (!editingReminder) {
                     setReminderValue(followUpReminder || '')
@@ -129,12 +133,14 @@ const ClientEntry = ({
 
             <div id={"container"} style={{flex:"45%", margin:"0", justifyContent:"right", fontSize:"14px"}}>
                 <div style={{marginRight:"10px", textAlign:"right"}}>
-                    {latestLabel}
+                    {reminderLabel}
                     <br/>
-                    {latestRegistrationDate}
+                    {reminderDateText}
                 </div>
 
-                <div style={{filter:"drop-shadow(2px 0 0 #000) drop-shadow(-2px 0 0 #000) drop-shadow(0 2px 0 #000) drop-shadow(0 -2px 0 #000)"}}>
+                <div
+                    title={latestTitle}
+                    style={{filter:"drop-shadow(2px 0 0 #000) drop-shadow(-2px 0 0 #000) drop-shadow(0 2px 0 #000) drop-shadow(0 -2px 0 #000)"}}>
                     <div
                         className={"bookmarkImg"}
                         style={{
