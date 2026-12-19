@@ -119,9 +119,7 @@
     font-size: 0.75rem;
     line-height: 1.2;
 }
-.calendar-event[data-project="0000"] { /* Internal */
-    background: #C8D6D9;
-}
+
 .calendar-event[data-project="1000"] { /* Support */
     background: #F2C9A8;
 }
@@ -139,4 +137,7 @@
 }
 .calendar-event[data-project="6000"] { /* IT Advisory */
     background: #E9DDAF;
+}
+.calendar-event[data-project="7000"] { /* Internal */
+    background: #C8D6D9;
 }

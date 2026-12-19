@@ -26,6 +26,8 @@ const casesByProject = {
     '4000': ['Microsoft Teams', 'Telefoniløsninger', 'Virtuel Desktop'],
     '5000': ['Intranet', 'Kvalitetsstyring', 'HRM-Løsning'],
     '6000': ['NIS2', 'Automation', 'Sikkerhedstjek'],
+    '7000': ['Intern'],
+
 }
 
 // Formular til både oprettelse og redigering af tidsregistreringer
@@ -333,6 +335,7 @@ export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
                                 <option value="4000">4000 - Kommunikation</option>
                                 <option value="5000">5000 - Sharepoint</option>
                                 <option value="6000">6000 - IT Advisory</option>
+                                <option value="7000">7000 - Intern</option>
                             </select>
                         </div>
 
@@ -377,6 +380,7 @@ export const Modal = ({ registration, onSubmit, onCancel, onClose }) => {
                             >
                                 <option value="FAK">FAK</option>
                                 <option value="INT">INT</option>
+                                <option value="DRV">DRV</option>
                                 <option value="UB">UB</option>
                                 <option value="VAGT">VAGT</option>
                             </select>

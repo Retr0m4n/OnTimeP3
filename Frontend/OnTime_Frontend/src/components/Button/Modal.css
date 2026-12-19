@@ -17,8 +17,12 @@
     padding: 2rem;
     width: min(69rem, 95vw);
     box-sizing: border-box;
+    overflow-y: auto;
     font-weight: 500;
     text-align: left;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
 }
 .modal * {
     box-sizing: border-box;
@@ -75,14 +79,16 @@
 
 .modal-body {
     padding: 0 2.5rem 2rem;
+    overflow-y: auto;
+    min-height: 0;
 }
 
 .modal-footer {
     display: flex;
-    justify-content: flex-start;       /* CHANGED: was space-evenly */
-    flex-wrap: wrap;                   /* NEW: error message gets its own line */
-    gap: 1.6rem;                       /* NEW */
-    margin-top: 1.5rem;                /* NEW */
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    margin-top: 1.5rem;
 }
 
 .form-group {
