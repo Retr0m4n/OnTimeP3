@@ -4,6 +4,7 @@ public enum CostType {
 
     FAK,
     INT,
+    DRV,
     UB,
     VAGT
 }
