@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import java.util.Optional;
 
 @Service
-public class EmployeeService {
+public class EmployeeService implements EmployeeLookup {
 
     @Autowired
     private EmployeeRepository repo;
@@ -21,6 +21,10 @@ public class EmployeeService {
         return repo.save(employee);
     }
 
+    @Override
+    public Optional<Employee> findEmployeeById(Long employeeId) {
+        return repo.findById(employeeId);
+    }
     //Method for looking employee up in DB
     public Optional<Employee> login(String username, String password) {
 

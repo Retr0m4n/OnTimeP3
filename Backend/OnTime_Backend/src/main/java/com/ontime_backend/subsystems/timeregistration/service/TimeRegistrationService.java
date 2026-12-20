@@ -3,12 +3,12 @@ package com.ontime_backend.subsystems.timeregistration.service;
 import com.ontime_backend.subsystems.timeregistration.model.Client;
 import com.ontime_backend.subsystems.timeregistration.model.Driving;
 import com.ontime_backend.subsystems.authentication.model.Employee;
+import com.ontime_backend.subsystems.authentication.service.EmployeeLookup;
 import com.ontime_backend.subsystems.timeregistration.model.TimeRegistration;
 import com.ontime_backend.subsystems.timeregistration.dto.ClientDTO;
 import com.ontime_backend.subsystems.timeregistration.dto.DrivingDTO;
 import com.ontime_backend.subsystems.timeregistration.dto.TimeRegistrationDTO;
 import com.ontime_backend.subsystems.dataaccess.repository.ClientRepository;
-import com.ontime_backend.subsystems.dataaccess.repository.EmployeeRepository;
 import com.ontime_backend.subsystems.dataaccess.repository.TimeRegistrationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -25,16 +25,21 @@ public class TimeRegistrationService {
     @Autowired
     private TimeRegistrationRepository registrationRepo;
 
-    @Autowired
-    private EmployeeRepository employeeRepo;
+    //interface mellem authentication og timeregistration
+    private EmployeeLookup employeeLookup;
 
     @Autowired
     private ClientRepository clientRepo;
 
+    @Autowired
+    public TimeRegistrationService(EmployeeLookup employeeLookup) {
+        this.employeeLookup = employeeLookup;
+    }
+
 
     public TimeRegistration createRegistration(TimeRegistration registration, Long employeeId) {
 
-        Employee employee = employeeRepo.findById(employeeId).orElseThrow(() ->
+        Employee employee = employeeLookup.findEmployeeById(employeeId).orElseThrow(() ->
                 new RuntimeException("Employee not found"));
 
         registration.setEmployee(employee);
