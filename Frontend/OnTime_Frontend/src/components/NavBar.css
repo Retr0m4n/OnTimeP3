@@ -2,7 +2,7 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 240px;
+    width: 200px;
     height: 100%;
     background: #fe6b00;
     z-index: 20;
@@ -27,7 +27,7 @@
 .NavBarBottomList{
     bottom: 0;
     position: fixed;
-    width: 240px;
+    width: 200px;
 }
 .NavLogo{
     height: 100px;

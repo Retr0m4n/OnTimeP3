@@ -1,7 +1,7 @@
 .mainContainer {
   display: flex;
   flex:1;
-  gap: 24px;
+  gap: 12px;
   min-height: 100%;
   font-family: "Jura", sans-serif;
 }
@@ -15,8 +15,29 @@
 .mainContainer #rightSection {
   display: flex;
   flex-direction: column;
-  flex: 1;
   min-width: 0;
+}
+
+.mainContainer #leftSection {
+  flex: 1.1;
+}
+
+.mainContainer #rightSection {
+  flex: 0.9;
+}
+
+/* Give each dashboard column the full available width on smaller screens. */
+@media (max-width: 900px) {
+  .mainContainer {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .mainContainer #leftSection,
+  .mainContainer #rightSection {
+    width: 100%;
+    flex: none;
+  }
 }
 
 .scrollBox {

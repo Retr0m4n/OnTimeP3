@@ -15,45 +15,80 @@
     background-color: white;
     border-radius: 5px;
     padding: 2rem;
-    width: 50em;
+    width: min(69rem, 95vw);
+    box-sizing: border-box;
+    overflow-y: auto;
+    font-weight: 500;
+    text-align: left;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+.modal * {
     box-sizing: border-box;
 }
 
-
-.btn-submit{
-    background-color: white;
-    color: black;
+.modal input,
+.modal select,
+.modal textarea,
+.modal button {
+    font-family: inherit;
 }
 
-.btn-cancel{
-    background-color: #cccccc;
-    color: black;
+.modal .btn {
+    padding: 0.4rem 1.2rem;
+    border: 1px solid #555;
+    border-radius: 7px;
+    background-color: #f4f4f4;
+    color: #111;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0, 0.25);
+    cursor: pointer;
 }
 
 .modal-close {
     cursor: pointer;
-}
-
-.modal-title {
-    justify-content: flex-start;
+    position: absolute;
+    border: none;
+    background: none;
+    font-size: 2rem;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #555;
 }
 
 .modal-header {
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
     font-size: 2rem;
+    position: relative;                /* Anchor for the close button */
+    padding: 0.5rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0, 0.25);
+    border-radius: 7px;
+    background-color: #ffffff;
 }
 
-.modal-content{
-    margin-bottom: 2rem;
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 20px;
+.modal-header h3 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 600;
+    color: #ff6a00;
+}
+
+.modal-body {
+    padding: 0 2.5rem 2rem;
+    overflow-y: auto;
+    min-height: 0;
 }
 
 .modal-footer {
     display: flex;
-    justify-content: space-evenly;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    margin-top: 1.5rem;
 }
 
 .form-group {
@@ -64,52 +99,65 @@
 }
 
 .form-group label{
-    font-size: 14px;
+    font-size: 1.1rem;
 }
 
 .radio-options{
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 10px;
+    justify-content: flex-start;
+    align-items: stretch;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: #dcdcdc;
+}
+.radio-options label {
+    position: relative;
+    min-width: 7.75rem;
+    padding: 0.75rem 0.5rem;
+    border-right: 1px solid #c4c4c4;
+    text-align: center;
+    cursor: pointer;
+}
+
+.surcharge h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
 }
 
 .surcharge{
     display: flex;
     flex-direction: column;
+    margin-bottom: 1rem;
 }
 
-.form-group select {
+.form-group select,
+.form-group input,
+.form-group textarea {
     width: 100%;
     padding: 8px;
     border: 1px solid #ccc;
-    border-radius: 8px;
+    border-radius: 14px;               /* CHANGED: was 8px */
     background-color: white;
     cursor: pointer;
+    color: #111;                       /* NEW */
+    box-shadow: 0 2px 4px rgba(0,0,0, 0.25);  /* NEW */
+}
+
+.form-group input,
+.form-group textarea {
+    cursor: text;
 }
 
 .description textarea{
     width: 100%;
-    height: 100px;
+    height: 76px;
     resize: vertical;
     box-sizing: border-box;
     padding: 8px;
-}
-
-.internal-description label{
-    display: flex;
-    flex-direction: column;
-}
-
-.external-description label{
-    display: flex;
-    flex-direction: column;
-}
-
-.contact-person label{
-    display: flex;
-    flex-direction: column;
 }
 
 .mileage-allowance {
@@ -118,10 +166,11 @@
 
 .mileage-allowance summary {
     cursor: pointer;
-    font-size: 16px;
+    font-size: 1.1rem;
     font-weight: normal;
     margin-bottom: 10px;
 }
+
 
 .dropdown-row{
     display: flex;
@@ -138,3 +187,26 @@
     width: 100%;
     box-sizing: border-box;
 }
+
+
+.modal .contact-person,
+.modal .external-description,
+.modal .internal-description,
+.modal .description {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+
+.modal textarea {
+    width: 100%;
+    height: 52px;
+    padding: 8px;
+    resize: vertical;
+    border: 1px solid #ccc;
+    border-radius: 14px;
+    box-shadow: 0 2px 4px rgba(0,0,0, 0.25);
+}
+

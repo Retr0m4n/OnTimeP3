@@ -36,7 +36,7 @@ body {
 }
 
 .PageContent {
-  margin-left: 240px;
+  margin-left: 200px;
   padding-top: 100px;
   box-sizing: border-box;
 }
@@ -45,7 +45,7 @@ body {
 .main-content {
   display: flex;
   flex: 1;
-  margin-left: 240px;
+  margin-left: 200px;
   padding-top: 100px;
   box-sizing: border-box;;
 }
