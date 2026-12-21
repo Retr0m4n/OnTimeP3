@@ -7,11 +7,13 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -25,12 +27,17 @@ class EmployeeServiceTest {
 
     @Test
     void registerHashesPassword() {
-        when(repo.save(any(Employee.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(repo.save(any(Employee.class))).thenAnswer(inv -> {
+            Employee toSave = inv.getArgument(0);
+            assertThat(new BCryptPasswordEncoder().matches("secret", toSave.getPassword())).isTrue();
+            return toSave;
+        });
         Employee employee = new Employee();
         employee.setPassword("secret");
 
         Employee saved = service.register(employee);
 
+        verify(repo).save(any(Employee.class));
         assertThat(saved.getPassword()).isNotEqualTo("secret").startsWith("$2");
     }
 
